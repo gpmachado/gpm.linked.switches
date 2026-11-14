@@ -34,7 +34,8 @@
     "err_load": "Fout bij laden van de configuratie.",
     "err_min2": "Selecteer minimaal 2 apparaten.",
     "selected_label": "Huidig geselecteerd",
-    "not_found": "niet meer gevonden"
+    "not_found": "niet meer gevonden",
+    "err_primary_not_selected": "Het primaire apparaat moet een van de geselecteerde apparaten zijn."
   },
   "device_settings": {
     "section_devices": "Gekoppelde schakelaars",
@@ -83,7 +84,8 @@
     "slave_removed_degraded": "Slave verwijderd — groep verminderd ({remaining} slave(s) over, werkt nog)",
     "slave_removed_condemned": "Slave verwijderd — groep onbruikbaar ({remaining} slave(s) over, reparatie nodig)",
     "resubscribe_attempted": "Automatisch opnieuw abonneren geprobeerd",
-    "master_missing": "Master-apparaat ontbreekt — groep moet worden gerepareerd"
+    "master_missing": "Master-apparaat ontbreekt — groep moet worden gerepareerd",
+    "notification_device": "{name} (is {actual}, verwacht {expected})"
   },
   "master_wizard": {
     "err_min2": "Selecteer ten minste 2 schakelaars.",

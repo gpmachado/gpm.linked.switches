@@ -34,7 +34,8 @@
     "err_load": "Erreur lors du chargement de la configuration.",
     "err_min2": "Veuillez sélectionner au moins 2 appareils.",
     "selected_label": "Actuellement sélectionné",
-    "not_found": "introuvable"
+    "not_found": "introuvable",
+    "err_primary_not_selected": "L'appareil principal doit faire partie des appareils sélectionnés."
   },
   "device_settings": {
     "section_devices": "Interrupteurs liés",
@@ -83,7 +84,8 @@
     "slave_removed_degraded": "Esclave retiré — groupe dégradé ({remaining} esclave(s) restant(s), toujours fonctionnel)",
     "slave_removed_condemned": "Esclave retiré — groupe condamné ({remaining} esclave(s) restant(s), réparation nécessaire)",
     "resubscribe_attempted": "Réabonnement automatique tenté",
-    "master_missing": "Appareil maître manquant — le groupe doit être réparé"
+    "master_missing": "Appareil maître manquant — le groupe doit être réparé",
+    "notification_device": "{name} (est {actual}, attendu {expected})"
   },
   "master_wizard": {
     "err_min2": "Veuillez sélectionner au moins 2 interrupteurs.",

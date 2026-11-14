@@ -19,7 +19,7 @@ class SwitchSyncDriver extends Driver {
   // - A LinkSwitch member may also be a slave in a Switch Master.
   // - But both members of the same LinkSwitch cannot be slaves of the same Master.
   // - A device that is a Switch Master primary cannot be in a LinkSwitch.
-  _assertNoConflicts(deviceIds, primaryDeviceId, excludeHomeyDeviceId = null) {
+  _assertNoConflicts(deviceIds, excludeHomeyDeviceId = null) {
     const occupied = buildOccupiedMap(this.homey, excludeHomeyDeviceId);
     const conflicts = [];
     const linkedFamilies = new Map();
@@ -75,7 +75,7 @@ class SwitchSyncDriver extends Driver {
     session.setHandler('configure_binding', async (config) => {
       const ids = [...new Set(config.deviceIds || [])];
       if (ids.length < 2) {
-        throw new Error(this.homey.__('pair.err_min2'));
+        throw new Error(this.homey.__('wizard.err_min2'));
       }
       if (ids.length > MAX_LINKED_DEVICES) {
         throw new Error(this.homey.__('wizard.err_max10'));
@@ -84,7 +84,7 @@ class SwitchSyncDriver extends Driver {
       if (primaryId && !ids.includes(primaryId)) {
         throw new Error(this.homey.__('repair.err_primary_not_selected'));
       }
-      this._assertNoConflicts(ids, primaryId);
+      this._assertNoConflicts(ids);
       pendingConfig = { ...config, deviceIds: ids };
       return true;
     });
@@ -132,7 +132,7 @@ class SwitchSyncDriver extends Driver {
       }
 
       // Validate: one LinkSwitch member may be a Switch Master slave, but not both.
-      this._assertNoConflicts(unique, primaryId, device.getId());
+      this._assertNoConflicts(unique, device.getId());
 
       await device.setStoreValue('deviceIds', unique).catch(this.error);
       await device.setStoreValue('primaryDeviceId', primaryId).catch(this.error);

@@ -57,3 +57,25 @@ test('a device that is unavailable is left alone until it is back', async () => 
 
   assert.deepStrictEqual(group.writes, []);
 });
+
+test('a device back online on the value it missed no longer counts as pending', async () => {
+  const group = await makeSyncGroup({ virtual: false, state: { a: false, b: false } });
+  group.device._pendingOffline.set('b', { value: false, timestamp: Date.now() });
+  group.device._expectedStates.set('b', { value: false, timestamp: Date.now(), verified: false, offline: true });
+
+  await nextCycle(group);
+
+  assert.ok(!group.device._pendingOffline.has('b'));
+  assert.ok(!group.device._expectedStates.has('b'));
+  assert.strictEqual(group.device.isGroupSynced(), true);
+});
+
+test('auto-heal sends the group state at the time it runs, not the one the desync was found with', async () => {
+  const state = { a: false, b: false };
+  const group = await makeSyncGroup({ virtual: false, state });
+
+  // Found while the group was ON; the group has been switched OFF since, and b already is.
+  await group.device._autoHeal([{ deviceId: 'b', name: 'b', expected: true, actual: false }]);
+
+  assert.deepStrictEqual(group.writes, []);
+});

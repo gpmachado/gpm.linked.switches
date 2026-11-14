@@ -23,7 +23,7 @@ async function handlersFor(driver, method, ...args) {
 
 test('pairing rejects a list that is below two devices once duplicates are removed', async () => {
   const handlers = await handlersFor(makeDriver(), 'onPair');
-  await assert.rejects(handlers.configure_binding({ name: 'G', deviceIds: ['a', 'a'] }), /pair\.err_min2/);
+  await assert.rejects(handlers.configure_binding({ name: 'G', deviceIds: ['a', 'a'] }), /wizard\.err_min2/);
 });
 
 test('pairing stores the de-duplicated device list it validated', async () => {

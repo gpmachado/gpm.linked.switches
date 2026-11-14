@@ -48,7 +48,7 @@ module.exports = class SwitchSyncApp extends Homey.App {
       }
     });
 
-    // log_mode was removed in v1.2.0 and debug_logging in v1.1.5; clean up stale settings from older installs.
+    // log_mode was removed in v1.1.0 and debug_logging in v1.1.5; clean up stale settings from older installs.
     this.homey.settings.unset('log_mode');
     this.homey.settings.unset('debug_logging');
   }

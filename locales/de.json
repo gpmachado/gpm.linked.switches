@@ -34,7 +34,8 @@
     "err_load": "Fehler beim Laden der Konfiguration.",
     "err_min2": "Bitte mindestens 2 Geräte auswählen.",
     "selected_label": "Aktuell ausgewählt",
-    "not_found": "nicht mehr gefunden"
+    "not_found": "nicht mehr gefunden",
+    "err_primary_not_selected": "Das primäre Gerät muss eines der ausgewählten Geräte sein."
   },
   "device_settings": {
     "section_devices": "Verknüpfte Schalter",
@@ -83,7 +84,8 @@
     "slave_removed_degraded": "Slave entfernt — Gruppe eingeschränkt (noch {remaining} Slave(s), weiterhin funktionsfähig)",
     "slave_removed_condemned": "Slave entfernt — Gruppe unbrauchbar (noch {remaining} Slave(s), Reparatur nötig)",
     "resubscribe_attempted": "Automatisches erneutes Abonnieren versucht",
-    "master_missing": "Master-Gerät fehlt — Gruppe muss repariert werden"
+    "master_missing": "Master-Gerät fehlt — Gruppe muss repariert werden",
+    "notification_device": "{name} (ist {actual}, erwartet {expected})"
   },
   "master_wizard": {
     "err_min2": "Bitte mindestens 2 Schalter auswählen.",

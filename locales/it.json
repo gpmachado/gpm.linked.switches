@@ -34,7 +34,8 @@
     "err_load": "Errore durante il caricamento della configurazione.",
     "err_min2": "Seleziona almeno 2 dispositivi.",
     "selected_label": "Attualmente selezionato",
-    "not_found": "non più trovato"
+    "not_found": "non più trovato",
+    "err_primary_not_selected": "Il dispositivo principale deve essere uno dei dispositivi selezionati."
   },
   "device_settings": {
     "section_devices": "Interruttori collegati",
@@ -83,7 +84,8 @@
     "slave_removed_degraded": "Slave rimosso — gruppo degradato ({remaining} slave rimasti, ancora funzionante)",
     "slave_removed_condemned": "Slave rimosso — gruppo compromesso ({remaining} slave rimasti, richiede riparazione)",
     "resubscribe_attempted": "Nuova sottoscrizione automatica tentata",
-    "master_missing": "Dispositivo master mancante — il gruppo richiede riparazione"
+    "master_missing": "Dispositivo master mancante — il gruppo richiede riparazione",
+    "notification_device": "{name} (è {actual}, previsto {expected})"
   },
   "master_wizard": {
     "err_min2": "Seleziona almeno 2 interruttori.",

@@ -34,7 +34,8 @@
     "err_load": "Error loading configuration.",
     "err_min2": "Select at least 2 devices.",
     "selected_label": "Currently Selected",
-    "not_found": "no longer found"
+    "not_found": "no longer found",
+    "err_primary_not_selected": "The Primary must be one of the selected devices."
   },
   "device_settings": {
     "section_devices": "Linked Switches",
@@ -83,7 +84,8 @@
     "slave_removed_degraded": "Slave removed — group degraded ({remaining} slave(s) remaining, still functional)",
     "slave_removed_condemned": "Slave removed — group condemned ({remaining} slave(s) remaining, needs repair)",
     "resubscribe_attempted": "Automatic re-subscription attempted",
-    "master_missing": "Master device missing — group needs repair"
+    "master_missing": "Master device missing — group needs repair",
+    "notification_device": "{name} (is {actual}, expected {expected})"
   },
   "master_wizard": {
     "err_min2": "Please select at least 2 switches.",

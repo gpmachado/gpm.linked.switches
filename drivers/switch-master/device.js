@@ -11,11 +11,12 @@ const ERROR_REPORT_DELAY_MS = 2500;
 
 class SwitchMasterDevice extends LinkedGroupDevice {
 
-  // Cancel a delayed error report if the device state has just been confirmed.
+  // Cancel a delayed error report if the device state has just been confirmed, or (no value)
+  // because a newer command to the device has superseded it.
   _cancelPendingErrorReport(deviceId, value) {
     const pending = this._pendingErrorReports.get(deviceId);
     if (!pending) return;
-    if (pending.expected === value) {
+    if (value === undefined || pending.expected === value) {
       this.homey.clearTimeout(pending.timer);
       this._pendingErrorReports.delete(deviceId);
       this._debug('error report cancelled', { deviceId, value, device: pending.name });
@@ -50,7 +51,8 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     // Delayed error reports: deviceId -> { timer, expected, role, name }
     this._pendingErrorReports = new Map();
 
-    // Commands a slave missed while unavailable: deviceId -> { value, timestamp }
+    // Commands the master or a slave missed: deviceId -> { value, timestamp, failed }.
+    // `failed`: the device was reachable but the write failed (else: it was unavailable).
     this._missedWrites = new Map();
 
     this.registerCapabilityListener('onoff', this._onVirtualMasterChanged.bind(this));
@@ -177,7 +179,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     await this.setStoreValue('deviceNames', persistedNames).catch(() => {});
 
     for (const id of this._missedWrites.keys()) {
-      if (!slaveIds.includes(id)) this._missedWrites.delete(id);
+      if (!keptIds.has(id)) this._missedWrites.delete(id);
     }
 
     if (missingCount > 0) {
@@ -459,12 +461,24 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     this._debug('virtual master changed', { value });
     await this._setVirtualMasterValue(value);
     if (this._master) await this._setControlCapValue(this._controlCapId(0), value).catch(() => {});
-    await this._setPhysicalMaster(value, 'virtual master');
-    await this._setAllSlaves(value, 'virtual master');
+    // Queued as one step: two quick toggles reach the master and the slaves in order.
+    await this._enqueue(async () => {
+      await this._setPhysicalMaster(value, 'virtual master');
+      await this._setAllSlavesNow(value, 'virtual master');
+    });
   }
 
   async _onPhysicalMasterChanged(value) {
     const masterName = this._master ? this._master.device.name : 'master';
+
+    // Back after missing a command while unavailable: the group and the slaves already have
+    // that command, so this report is the master's power-on state, not a user change.
+    const missed = this._master && this._missedWrites.get(this._master.deviceId);
+    if (missed && !missed.failed) {
+      this._debug('master back after a missed command', { device: masterName, value, missed: missed.value });
+      await this._flushMissedWrites();
+      return;
+    }
     if (this._master) this._cancelPendingErrorReport(this._master.deviceId, value);
     await this._setVirtualMasterValue(value);
     if (this._master) await this._updateControlValue(this._master.deviceId);
@@ -474,6 +488,8 @@ class SwitchMasterDevice extends LinkedGroupDevice {
       this._debug('suppressed', { role: 'master', device: masterName, value });
       return;
     }
+
+    if (this._master && await this._resolveMissedWrite(this._master.deviceId, value)) return;
 
     this._debug('propagate', { role: 'master', device: masterName, value });
     await this._setAllSlaves(value, 'physical master');
@@ -486,13 +502,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
       return;
     }
 
-    const missed = this._missedWrites.get(deviceId);
-    if (missed) {
-      await this._flushMissedWrites();
-      // A value that differs from the missed command is the slave's power-on state, which we
-      // just overwrote: it is not a user change.
-      if (missed.value !== value) return;
-    }
+    if (await this._resolveMissedWrite(deviceId, value)) return;
 
     const index = (this.getStoreValue('deviceIds') || []).indexOf(deviceId);
     if (index !== -1) {
@@ -505,8 +515,17 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     await this._syncMasterFromUnanimity();
   }
 
-  async _setPhysicalMaster(value, source) {
-    if (!this._master || !this._master.device.available) return;
+  async _setPhysicalMaster(value, source, missedAt) {
+    if (!this._master) return;
+    const { deviceId } = this._master;
+    this._cancelPendingErrorReport(deviceId);
+    if (!this._master.device.available) {
+      // Sent once the master is back (see _flushMissedWrites).
+      this._rememberMissedWrite(deviceId, value, false);
+      this.error(`[${this.getName()}] ${source}: master "${this._master.device.name}" is unavailable`);
+      return;
+    }
+    this._missedWrites.delete(deviceId);
 
     const suppressMs = this._suppressMs();
     this._suppressDevice(this._master.deviceId, value, suppressMs);
@@ -518,6 +537,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
       this._debug('write ok', { role: 'master', source, device: this._master.device.name, value });
       await this._updateStatusCapability(this._master.deviceId, value).catch(() => {});
     } catch (err) {
+      this._rememberMissedWrite(deviceId, value, true, missedAt);
       this._scheduleErrorReport('master', this._master.device.name, this._master.deviceId, value, err.message);
       this.error(`[${this.getName()}] Failed to set master "${this._master.device.name}": ${err.message}`);
     }
@@ -544,7 +564,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
       }
       if (!entry.device.available) {
         // Remembered, and applied once the slave is back (see _flushMissedWrites).
-        this._missedWrites.set(deviceId, { value, timestamp: Date.now() });
+        this._rememberMissedWrite(deviceId, value, false);
         this.error(`[${this.getName()}] ${source}: slave "${entry.device.name}" is unavailable`);
         continue;
       }
@@ -567,14 +587,16 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     await Promise.all(writes);
   }
 
-  // Sends one slave its value; failures are reported, never thrown.
-  async _writeSlave(entry, deviceId, value, source) {
+  // Sends one slave its value; failures are reported and retried later, never thrown.
+  async _writeSlave(entry, deviceId, value, source, missedAt) {
+    this._cancelPendingErrorReport(deviceId);
     try {
       const result = await this._setRemoteOnOff(entry.device, value, `slave "${entry.device.name}"`);
       if (!result.ok) throw new Error(result.errorMessage);
       this._debug('write ok', { role: 'slave', source, device: entry.device.name, value });
       await this._updateStatusCapability(deviceId, value).catch(() => {});
     } catch (err) {
+      this._rememberMissedWrite(deviceId, value, true, missedAt);
       this._scheduleErrorReport('slave', entry.device.name, deviceId, value, err.message);
       this.error(`[${this.getName()}] Failed to set slave "${entry.device.name}": ${err.message}`);
     }
@@ -584,7 +606,34 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     return this._enqueue(() => this._flushMissedWritesNow());
   }
 
-  // Applies the commands slaves missed while unavailable, unless they are too old to still be wanted.
+  _rememberMissedWrite(deviceId, value, failed, timestamp = Date.now()) {
+    this._missedWrites.set(deviceId, { value, timestamp, failed });
+  }
+
+  _deviceEntry(deviceId) {
+    if (this._master && this._master.deviceId === deviceId) return this._master;
+    return this._slaves.get(deviceId);
+  }
+
+  // A device with a missed command just reported `value`. Returns true when that report is
+  // not a user change and must not be propagated.
+  async _resolveMissedWrite(deviceId, value) {
+    const missed = this._missedWrites.get(deviceId);
+    if (!missed) return false;
+    if (missed.failed) {
+      // The device was reachable: this is a late confirmation, or someone switched it by
+      // hand. Either way its own state wins and the failed command is not retried.
+      this._missedWrites.delete(deviceId);
+      return false;
+    }
+    await this._flushMissedWrites();
+    // A value that differs from the missed command is the device's power-on state, which
+    // we just overwrote: it is not a user change.
+    return missed.value !== value;
+  }
+
+  // Sends the commands that the master or a slave missed (unavailable, or a failed write),
+  // unless they are too old to still be wanted.
   async _flushMissedWritesNow() {
     const now = Date.now();
     for (const [deviceId, { value, timestamp }] of [...this._missedWrites]) {
@@ -592,13 +641,14 @@ class SwitchMasterDevice extends LinkedGroupDevice {
         this._missedWrites.delete(deviceId);
         continue;
       }
-      const entry = this._slaves.get(deviceId);
+      const entry = this._deviceEntry(deviceId);
       if (!entry || !entry.device.available) continue;
 
       this._missedWrites.delete(deviceId);
       if (entry.onoffInstance.value === value) continue;
       this._suppressDevice(deviceId, value, this._suppressMs());
-      await this._writeSlave(entry, deviceId, value, 'missed command');
+      if (entry === this._master) await this._setPhysicalMaster(value, 'missed command', timestamp);
+      else await this._writeSlave(entry, deviceId, value, 'missed command', timestamp);
     }
   }
 
@@ -609,11 +659,14 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     const suppressMs = this._suppressMs();
     this._debug('write start', { role: 'slave', source, device: entry.device.name, value, suppressMs });
 
-    this._suppressDevice(deviceId, value, suppressMs);
     const index = (this.getStoreValue('deviceIds') || []).indexOf(deviceId);
     if (index !== -1) await this._setControlCapValue(this._controlCapId(index + 1), value).catch(() => {});
-    this._missedWrites.delete(deviceId);
-    await this._writeSlave(entry, deviceId, value, source);
+    // Queued: a quick master toggle and this button reach the slave in the order pressed.
+    await this._enqueue(async () => {
+      this._suppressDevice(deviceId, value, suppressMs);
+      this._missedWrites.delete(deviceId);
+      await this._writeSlave(entry, deviceId, value, source);
+    });
 
     await this._syncMasterFromUnanimity();
   }
@@ -621,7 +674,9 @@ class SwitchMasterDevice extends LinkedGroupDevice {
   async _syncMasterFromUnanimity() {
     if (this._syncingMasterFromUnanimity) return;
 
+    // A slave that is unavailable, or has not reported yet, does not count.
     const values = [...this._slaves.values()]
+      .filter(({ device }) => device.available)
       .map(({ onoffInstance }) => onoffInstance.value)
       .filter(value => typeof value === 'boolean');
 
@@ -664,9 +719,6 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     }
     for (const { onoffInstance } of this._slaves.values()) {
       try { onoffInstance.destroy(); } catch (_) {}
-    }
-    for (const { timer } of this._suppress.values()) {
-      if (timer) this.homey.clearTimeout(timer);
     }
     for (const { timer } of this._pendingErrorReports.values()) {
       if (timer) this.homey.clearTimeout(timer);

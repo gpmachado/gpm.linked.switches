@@ -35,11 +35,7 @@ Updated: 2026-07-18
 
 The copy button currently exports everything. Add an option to copy only entries with `hasError: true`.
 
-File: `drivers/switch-sync/settings/index.html`
-
-### Locale strings cleanup
-
-Almost done. The only user-facing string left in `device.js` is the desync push notification detail (`is ON, expected OFF`) in `switch-sync/device.js`.
+File: `settings/index.html`
 
 ---
 

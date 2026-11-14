@@ -6,10 +6,11 @@ const { makeDevice, requireWithHomey, wait } = require('./support');
 
 const SwitchMasterDevice = requireWithHomey('../drivers/switch-master/device');
 
-// A Switch Master over fake slaves. `slaves` maps id -> { available, value, delay }:
-// `delay(call)` may return a promise to make that slave's n-th write slow. `sent` records
-// every write in the order it was dispatched.
-function makeMaster(slaves) {
+// A Switch Master over fake slaves. `slaves` maps id -> { available, value, delay, fail }:
+// `delay(call)` may return a promise to make that device's n-th write slow, and `fail(call)`
+// returning true makes it fail. `masterConfig` (same shape) adds a physical master `m`.
+// `sent` records every write in the order it was dispatched.
+function makeMaster(slaves, masterConfig) {
   const master = new SwitchMasterDevice();
   const { device: base } = makeDevice();
   const sent = [];
@@ -29,9 +30,11 @@ function makeMaster(slaves) {
   master._pendingErrorReports = new Map();
   master._missedWrites = new Map();
 
-  for (const [id, config] of Object.entries(slaves)) {
-    master._slaves.set(id, {
-      onoffInstance: { value: config.value === undefined ? null : config.value },
+  const fake = (id, config) => {
+    const onoffInstance = { value: config.value === undefined ? null : config.value };
+    return {
+      deviceId: id,
+      onoffInstance,
       device: {
         name: id,
         available: config.available !== false,
@@ -39,10 +42,14 @@ function makeMaster(slaves) {
           calls[id] = (calls[id] || 0) + 1;
           sent.push([id, value]);
           if (config.delay) await config.delay(calls[id]);
+          if (config.fail && config.fail(calls[id])) throw new Error('timeout');
+          onoffInstance.value = value;
         },
       },
-    });
-  }
+    };
+  };
+  for (const [id, config] of Object.entries(slaves)) master._slaves.set(id, fake(id, config));
+  if (masterConfig) master._master = fake('m', masterConfig);
   return { master, sent };
 }
 
@@ -124,4 +131,103 @@ test('a slave that times out does not delay the others', async () => {
   assert.strictEqual(s1StartedWhileS0Pending, true);
   assert.strictEqual(s0Done, true);
   assert.strictEqual(sent.length, 2);
+});
+
+test('a master that was unavailable gets the group command when it is back, and the slaves are left alone', async () => {
+  const { master, sent } = makeMaster({ s0: { value: false }, s1: { value: false } }, { available: false, value: false });
+
+  await master._onVirtualMasterChanged(true);
+  assert.deepStrictEqual(sent, [['s0', true], ['s1', true]], 'nothing is sent to the unavailable master');
+
+  // s1 is switched off by hand while the master is still away
+  master._slaves.get('s1').onoffInstance.value = false;
+  sent.length = 0;
+
+  // The master comes back on its power-on state (OFF)
+  master._master.device.available = true;
+  await master._onPhysicalMasterChanged(false);
+
+  assert.deepStrictEqual(sent, [['m', true]], 'the master gets the command it missed; no slave is touched');
+});
+
+test('a master that comes back already on the command it missed does not resend it to the slaves', async () => {
+  const { master, sent } = makeMaster({ s0: { value: false }, s1: { value: false } }, { available: false, value: false });
+
+  await master._onVirtualMasterChanged(true);
+  master._slaves.get('s1').onoffInstance.value = false; // switched off by hand meanwhile
+  sent.length = 0;
+
+  master._master.device.available = true;
+  master._master.onoffInstance.value = true;
+  await master._onPhysicalMasterChanged(true);
+
+  assert.deepStrictEqual(sent, []);
+});
+
+test('a failed slave write is sent again by the next health check', async () => {
+  const { master, sent } = makeMaster({ s0: { value: false }, s1: { value: false, fail: call => call === 1 } });
+
+  await master._setAllSlaves(true, 'virtual master');
+  assert.strictEqual(master._slaves.get('s1').onoffInstance.value, false);
+
+  await master._flushMissedWrites();
+
+  assert.deepStrictEqual(sent[sent.length - 1], ['s1', true]);
+  assert.strictEqual(master._slaves.get('s1').onoffInstance.value, true);
+  assert.strictEqual(master._missedWrites.size, 0);
+});
+
+test('a failed slave write is not retried once the slave is switched by hand', async () => {
+  const { master, sent } = makeMaster({ s0: { value: false }, s1: { value: false, fail: call => call === 1 } });
+
+  await master._setAllSlaves(true, 'virtual master');
+  await master._onSlaveChanged('s1', 's1', false); // someone switches it by hand
+  sent.length = 0;
+  await master._flushMissedWrites();
+
+  assert.deepStrictEqual(sent, []);
+});
+
+test('a newer command cancels the delayed error report of the one it replaces', async () => {
+  const { master } = makeMaster({ s0: { value: false, fail: call => call === 1 }, s1: { value: false } });
+
+  await master._setAllSlaves(true, 'virtual master');
+  assert.ok(master._pendingErrorReports.has('s0'));
+
+  await master._setAllSlaves(false, 'virtual master');
+  assert.ok(!master._pendingErrorReports.has('s0'));
+});
+
+test('two quick toggles reach the master in order even when its first write is slow', async () => {
+  const { master, sent } = makeMaster(
+    { s0: { value: false }, s1: { value: false } },
+    { value: false, delay: call => (call === 1 ? wait(200) : undefined) },
+  );
+
+  const first = master._onVirtualMasterChanged(true);
+  await wait(20);
+  const second = master._onVirtualMasterChanged(false);
+  await Promise.all([first, second]);
+
+  assert.deepStrictEqual(sent.filter(([id]) => id === 'm'), [['m', true], ['m', false]]);
+  assert.deepStrictEqual(lastValues(sent), { m: false, s0: false, s1: false });
+});
+
+test('the master follows when every available slave agrees; an unavailable one does not count', async () => {
+  const { master, sent } = makeMaster(
+    { s0: { value: false }, s1: { value: true, available: false }, s2: { value: false } },
+    { value: true },
+  );
+
+  await master._syncMasterFromUnanimity();
+
+  assert.deepStrictEqual(sent, [['m', false]]);
+});
+
+test('the master does not follow while the slaves disagree', async () => {
+  const { master, sent } = makeMaster({ s0: { value: false }, s1: { value: true }, s2: { value: false } }, { value: true });
+
+  await master._syncMasterFromUnanimity();
+
+  assert.deepStrictEqual(sent, []);
 });

@@ -495,7 +495,12 @@
             "es": "Ignorar los ecos después de enviar un comando.",
             "it": "Ignora gli echi dopo l'invio di un comando."
           },
-          "value": 2000
+          "value": 2000,
+          "attr": {
+            "min": 500,
+            "max": 10000,
+            "step": 100
+          }
         }
       ],
       "pair": [

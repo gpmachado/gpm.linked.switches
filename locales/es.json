@@ -34,7 +34,8 @@
     "err_load": "Error al cargar la configuración.",
     "err_min2": "Selecciona al menos 2 dispositivos.",
     "selected_label": "Seleccionado actualmente",
-    "not_found": "ya no se encuentra"
+    "not_found": "ya no se encuentra",
+    "err_primary_not_selected": "El dispositivo principal debe ser uno de los dispositivos seleccionados."
   },
   "device_settings": {
     "section_devices": "Interruptores vinculados",
@@ -83,7 +84,8 @@
     "slave_removed_degraded": "Esclavo eliminado — grupo degradado (quedan {remaining} esclavo(s), sigue funcionando)",
     "slave_removed_condemned": "Esclavo eliminado — grupo inutilizable (quedan {remaining} esclavo(s), requiere reparación)",
     "resubscribe_attempted": "Reintento automático de suscripción",
-    "master_missing": "Falta el dispositivo maestro — el grupo necesita reparación"
+    "master_missing": "Falta el dispositivo maestro — el grupo necesita reparación",
+    "notification_device": "{name} (está {actual}, se esperaba {expected})"
   },
   "master_wizard": {
     "err_min2": "Selecciona al menos 2 interruptores.",
