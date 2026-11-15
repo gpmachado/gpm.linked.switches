@@ -79,3 +79,13 @@ test('auto-heal sends the group state at the time it runs, not the one the desyn
 
   assert.deepStrictEqual(group.writes, []);
 });
+
+test('a group from before 1.1.7 loses its per-device buttons and keeps its status lines', async () => {
+  const group = await makeSyncGroup({
+    virtual: false,
+    state: { a: false, b: false },
+    capabilities: ['linked_button.1', 'linked_button.2', 'subdevice_switch.1', 'subdevice_switch.2'],
+  });
+
+  assert.deepStrictEqual(group.capList.sort(), ['onoff', 'subdevice_switch.1', 'subdevice_switch.2']);
+});

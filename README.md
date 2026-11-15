@@ -24,7 +24,7 @@ They solve different problems:
 
 The UI also follows that split:
 
-- Linked Switch cards can show subdevice status and desync warnings.
+- Linked Switch cards have a single switch for the group and can show subdevice status and desync warnings.
 - Switch Master cards can show optional subdevice status, but the clickable controls are usually the main view.
 
 ---

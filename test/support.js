@@ -64,11 +64,13 @@ function makeDevice({ settings } = {}) {
 
 // A Linked Switch group over fake devices. `state` holds each device's current onoff value
 // (mutate it to simulate a device changing); `writes` records every write sent to a device.
-async function makeSyncGroup({ virtual = null, state, store = {}, missing = [], failWrites = [] }) {
+async function makeSyncGroup({ virtual = null, state, store = {}, missing = [], failWrites = [], capabilities = [] }) {
   const SwitchSyncDevice = require('../drivers/switch-sync/device');
   const writes = [];
   const storeData = { deviceIds: Object.keys(state), ...store };
   const caps = { onoff: virtual };
+  // Capabilities the group already has (for example from an older version)
+  const capList = ['onoff', ...capabilities];
 
   const api = { devices: { getDevice: async ({ id }) => {
     if (missing.includes(id)) throw new Error('device not found');
@@ -98,9 +100,9 @@ async function makeSyncGroup({ virtual = null, state, store = {}, missing = [], 
     getCapabilityValue: key => (caps[key] === undefined ? null : caps[key]),
     setCapabilityValue: async (key, value) => { caps[key] = value; },
     hasCapability: () => false,
-    getCapabilities: () => [],
-    addCapability: async () => {},
-    removeCapability: async () => {},
+    getCapabilities: () => [...capList],
+    addCapability: async cap => { if (!capList.includes(cap)) capList.push(cap); },
+    removeCapability: async cap => { capList.splice(capList.indexOf(cap) >>> 0, 1); },
     setCapabilityOptions: async () => {},
     setSettings: async () => {},
     setAvailable: async () => {},
@@ -110,7 +112,7 @@ async function makeSyncGroup({ virtual = null, state, store = {}, missing = [], 
   });
   await device.onInit();
   device._disposeGroupState();
-  return { device, writes, caps, storeData };
+  return { device, writes, caps, storeData, capList };
 }
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
