@@ -6,7 +6,7 @@ Perfect for three-way switch setups where multiple physical switches control the
 
 For setups where one switch is wired directly to the load while the others are just helpers, you can optionally mark one device as **Primary**. The Primary device is controlled first; the remaining devices follow with a tiny stagger to keep your Zigbee network calm.
 
-For scene-style control, **Switch Master** uses 1 master and 2 to 9 subdevices. The master can override the slaves, but the slaves keep their individual control. When all slaves reach unanimity, the master syncs back if it was out of step.
+For scene-style control, **Switch Master** uses 1 master and 2 to 9 subdevices. The master can override the slaves, but the slaves keep their individual control. When all available slaves agree (all ON or all OFF), the master syncs back if it was out of step, ready for the next press.
 
 ---
 
@@ -20,7 +20,7 @@ This app ships with two different drivers:
 They solve different problems:
 
 - `switch-sync` is for devices that should always mirror each other.
-- `switch-master` is for a master switch that can toggle a set of slaves, while still allowing manual control of the slaves and syncing back on unanimity.
+- `switch-master` is for a master switch that can toggle a set of slaves, while still allowing manual control of the slaves and syncing back when all available slaves agree.
 
 The UI also follows that split:
 
@@ -63,7 +63,7 @@ The app supports two association models, and each one has its own rule set:
 - The `master` device cannot be the `master` of another Switch Master.
 - The `master` device cannot belong to a Linked Switch group.
 - A `slave` device can be a member of a Linked Switch group.
-- The `master` follows the slaves only when they all agree on the same state.
+- The `master` follows the slaves only when all available slaves agree on the same state. A slave that is unavailable does not count: with L1 and L3 switched off by hand and L2 offline, the master turns off too.
 - In practice, that means you can use a Linked Switch group member in the same Switch Master, but only one member from that linked group to avoid redundancy.
 - A Switch Master may trigger a Linked Switch device, and the Linked Switch will still keep its own members in sync.
 - The `show_master_status` app setting controls whether Switch Master cards show live status for each subdevice.
@@ -137,7 +137,7 @@ Use **Copy to Clipboard** to share the log for troubleshooting, or **Clear Log**
 - On startup, devices that differ from the group's saved ON/OFF state are set to it. A group with no saved state yet (just created) takes its devices' state instead
 - A health-check re-subscription only re-attaches listeners: it never changes a device or the group. **Repair** aligns the devices to the group's saved state
 - Writes to the devices go out together, so a device that times out does not delay the others (the Primary is always first)
-- Switch Master: quick repeated toggles are applied one after another, and a slave that was unavailable when the master changed gets the missed command when it is back (within 1 hour)
+- Switch Master: quick repeated toggles are applied one after another. A master or slave that was unavailable gets the command it missed when it is back, and its return does not change the other devices. A write that failed is sent again by the next health check, unless the device was switched by hand first. Both are dropped after 1 hour. A failure is logged once in the Desync Log, and its recovery once
 - A health check runs every 10 minutes, and immediately after a failed sync, to detect accumulated drift
 
 ---

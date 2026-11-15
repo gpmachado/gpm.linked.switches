@@ -37,22 +37,6 @@
     "not_found": "introuvable",
     "err_primary_not_selected": "L'appareil principal doit faire partie des appareils sélectionnés."
   },
-  "device_settings": {
-    "section_devices": "Interrupteurs liés",
-    "section_advanced": "Avancé",
-    "loading": "Chargement…",
-    "no_devices": "Aucun appareil lié pour l'instant.",
-    "switches_linked_singular": "interrupteur lié",
-    "switches_linked_plural": "interrupteurs liés",
-    "suppress_label": "Fenêtre de suppression d'écho",
-    "suppress_hint": "Ignorer les échos après l'envoi d'une commande (ms)",
-    "notify_label": "Notifier en cas de désynchronisation",
-    "notify_hint": "Envoyer une notification push si un appareil ne se synchronise pas",
-    "save": "Enregistrer",
-    "saved": "Enregistré ✓",
-    "err_save": "Erreur lors de l'enregistrement des paramètres.",
-    "err_suppress_range": "La fenêtre de suppression doit être de 500 à 10000 ms."
-  },
   "error": {
     "missing_devices": "appareil(s) lié(s) introuvable(s). Veuillez réparer ce groupe.",
     "min_devices": "Le groupe nécessite au moins 2 appareils. Veuillez réparer ce groupe."

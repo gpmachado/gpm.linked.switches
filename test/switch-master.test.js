@@ -29,6 +29,7 @@ function makeMaster(slaves, masterConfig) {
   master._deviceNames = new Map();
   master._pendingErrorReports = new Map();
   master._missedWrites = new Map();
+  master._activeWriteFailures = new Map();
 
   const fake = (id, config) => {
     const onoffInstance = { value: config.value === undefined ? null : config.value };
@@ -230,4 +231,52 @@ test('the master does not follow while the slaves disagree', async () => {
   await master._syncMasterFromUnanimity();
 
   assert.deepStrictEqual(sent, []);
+});
+
+test('a write that keeps failing is logged once, and its recovery once', async () => {
+  const { master } = makeMaster({ s0: { value: false }, s1: { value: false } });
+  const reports = [];
+  master.homey.app.addSyncReport = report => reports.push(report);
+
+  master._reportWriteError('slave', 's1', 's1', true, 'timeout');
+  master._reportWriteError('slave', 's1', 's1', true, 'timeout'); // the retry failed too
+  assert.strictEqual(reports.length, 1);
+  assert.strictEqual(reports[0].hasError, true);
+
+  await master._writeSlave(master._slaves.get('s1'), 's1', true, 'missed command');
+  assert.strictEqual(reports.length, 2);
+  assert.deepStrictEqual(
+    { recovered: reports[1].devices[0].recovered, repeatCount: reports[1].devices[0].repeatCount, hasError: reports[1].hasError },
+    { recovered: true, repeatCount: 1, hasError: false },
+  );
+});
+
+test('the button of an unavailable slave is not lost: it is sent once the slave is back', async () => {
+  const { master, sent } = makeMaster({ s0: { value: false }, s1: { value: false, available: false } });
+
+  await master._setOneSlave('s1', true, 'master button');
+  assert.deepStrictEqual(sent, []);
+
+  master._slaves.get('s1').device.available = true;
+  await master._flushMissedWrites();
+
+  assert.deepStrictEqual(sent, [['s1', true]]);
+});
+
+test('the master follows the slaves only after a queued group command has finished', async () => {
+  const { master, sent } = makeMaster(
+    { s0: { value: false }, s1: { value: false } },
+    { value: false, delay: call => (call === 1 ? wait(200) : undefined) },
+  );
+
+  const command = master._onVirtualMasterChanged(true); // slow master write, then the slaves
+  await wait(20);
+  // A slave report arrives while the command is in flight; the slaves are still OFF here.
+  const follow = master._syncMasterFromUnanimity();
+  await Promise.all([command, follow]);
+
+  // The agreement is read after the command, when the slaves are ON: the master is never
+  // sent back to OFF.
+  assert.ok(!sent.some(([id, value]) => id === 'm' && value === false), JSON.stringify(sent));
+  assert.strictEqual(lastValues(sent).m, true);
 });

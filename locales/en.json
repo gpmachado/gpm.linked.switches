@@ -37,22 +37,6 @@
     "not_found": "no longer found",
     "err_primary_not_selected": "The Primary must be one of the selected devices."
   },
-  "device_settings": {
-    "section_devices": "Linked Switches",
-    "section_advanced": "Advanced",
-    "loading": "Loading…",
-    "no_devices": "No devices linked yet.",
-    "switches_linked_singular": "switch linked",
-    "switches_linked_plural": "switches linked",
-    "suppress_label": "Echo suppress window",
-    "suppress_hint": "Ignore echoes after sending a command (ms)",
-    "notify_label": "Notify on desync",
-    "notify_hint": "Send a push notification if a device fails to sync",
-    "save": "Save",
-    "saved": "Saved ✓",
-    "err_save": "Error saving settings.",
-    "err_suppress_range": "Suppress window must be 500–10000 ms."
-  },
   "error": {
     "missing_devices": "linked device(s) no longer found. Please repair this group.",
     "min_devices": "Group needs at least 2 devices. Please repair this group."
