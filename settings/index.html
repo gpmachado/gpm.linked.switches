@@ -134,6 +134,12 @@
       });
     }
 
+    // Same rule as the app (_isSettingEnabled): a setting never saved uses its default.
+    function isEnabled(value, defaultValue) {
+      if (value === undefined || value === null) return defaultValue;
+      return !(value === false || value === 'false' || value === 0 || value === '0');
+    }
+
     function changeShowStatus(val) {
       Homey.set('show_device_status', !!val, function() {});
     }
@@ -183,11 +189,11 @@
       document.getElementById('lbl-show-master-status').textContent = Homey.__('settings.show_master_status_label');
 
       Homey.get('show_device_status', function(err, val) {
-        document.getElementById('show-status-toggle').checked = val === true || val === 'true';
+        document.getElementById('show-status-toggle').checked = isEnabled(val, true);
       });
 
       Homey.get('show_master_status', function(err, val) {
-        document.getElementById('show-master-status-toggle').checked = val === true || val === 'true';
+        document.getElementById('show-master-status-toggle').checked = isEnabled(val, false);
       });
 
       Homey.on('settings.set', function(key, value) {
@@ -195,10 +201,10 @@
           render(value);
         }
         if (key === 'show_device_status') {
-          document.getElementById('show-status-toggle').checked = value === true || value === 'true';
+          document.getElementById('show-status-toggle').checked = isEnabled(value, true);
         }
         if (key === 'show_master_status') {
-          document.getElementById('show-master-status-toggle').checked = value === true || value === 'true';
+          document.getElementById('show-master-status-toggle').checked = isEnabled(value, false);
         }
       });
 

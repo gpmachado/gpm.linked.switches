@@ -17,10 +17,11 @@ module.exports = class SwitchSyncApp extends Homey.App {
     this._syncLog      = null;
     this._syncLogTimer = null;
 
-    if (this.homey.settings.get('show_device_status') === undefined) {
+    // Not set yet (undefined or null): save the default, so the settings page shows it.
+    if (this.homey.settings.get('show_device_status') == null) {
       this.homey.settings.set('show_device_status', 'true');
     }
-    if (this.homey.settings.get('show_master_status') === undefined) {
+    if (this.homey.settings.get('show_master_status') == null) {
       this.homey.settings.set('show_master_status', 'false');
     }
 
