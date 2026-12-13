@@ -4,11 +4,15 @@
   "main": "app.js",
   "scripts": {
     "test": "node --test test/*.test.js",
+    "lint": "eslint .",
     "validate": "homey app validate",
     "validate:publish": "homey app validate --level publish"
   },
   "devDependencies": {
-    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12"
+    "@eslint/js": "^9.39.5",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0"
   },
   "dependencies": {
     "homey-api": "^3.19.1"

@@ -68,7 +68,6 @@ Before implementing:
 
 ## ❌ Discarded
 
-- **ESLint** - AI workflow + `node --check` + `homey app validate` already cover syntax and real errors; ESLint would only add style checks, with little value for an app this size
 - **`light`/`socket` class for the group ("Plugged In → Light")** - the switch tied to the lamp already appears as a light in Homey; if the virtual group also became a light, the zone counter would double. The group is a control, not a light, so `class: other` is correct
 - **Majority vote** - last-write-wins is more predictable for home automation
 - **Priority/master device** - adds complexity without solving the real problem

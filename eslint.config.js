@@ -1,0 +1,24 @@
+'use strict';
+
+const js = require('@eslint/js');
+const globals = require('globals');
+
+// Only the rules that point at real errors (undefined or unused variables, unreachable
+// code, ...), no style rules. `catch (_) {}` is used on purpose to ignore a failure.
+module.exports = [
+  {
+    ignores: ['node_modules/', '.homeybuild/'],
+  },
+  js.configs.recommended,
+  {
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'commonjs',
+      globals: { ...globals.node },
+    },
+    rules: {
+      'no-unused-vars': ['error', { caughtErrors: 'none', argsIgnorePattern: '^_' }],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+    },
+  },
+];
