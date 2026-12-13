@@ -53,7 +53,7 @@
   "sync": {
     "virtual_switch": "Virtual Switch",
     "health_check": "Health Check",
-    "notification_excerpt": "Switch Sync \"{group}\": {devices}",
+    "notification_excerpt": "Linked Switches \"{group}\": {devices}",
     "on": "On",
     "off": "Off",
     "none": "None",

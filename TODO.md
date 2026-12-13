@@ -1,6 +1,6 @@
 # TODO - gpm.linked.switches
 
-Updated: 2026-07-18
+Updated: 2026-11-15
 
 ---
 
@@ -36,6 +36,14 @@ Updated: 2026-07-18
 The copy button currently exports everything. Add an option to copy only entries with `hasError: true`.
 
 File: `settings/index.html`
+
+### Remove the `linked_button` capability (release after 1.1.7)
+
+1.1.7 removed the per-device buttons from Linked Switch cards. Groups paired before it clean themselves up on start, so the capability definition and the clean-up line were kept for that one release. In the next release, once every group has run 1.1.7:
+
+- delete `.homeycompose/capabilities/linked_button.json` (and regenerate `app.json`)
+- remove the `isOldButton` clean-up line in `_syncSubCapabilities` (`drivers/switch-sync/device.js`)
+- update the migration test in `test/health-check.test.js` (it checks that old buttons are removed)
 
 ---
 

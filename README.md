@@ -93,11 +93,11 @@ Each group has its own settings, accessible by tapping the device and going to *
 |---|---|---|
 | **Linked Devices** | List of devices currently in this group | — |
 | **Echo Suppress Window** | How long (ms) to ignore echoes after sending a command. Prevents feedback loops. | 2000 ms |
-| **Notify on Desync** | Send a push notification if a device fails to reach the expected state | On |
+| **Notify on Desync** | Send a push notification if a device stays out of step after the app tried to fix it | On |
 
 ### Healing
 
-When a device is out of step with its group (a command it missed, or it came back from being offline), the app writes the group's state to it again. This runs after a failed sync and on every health check (10 minutes), at most once every 20 s per device. The failure is always logged in the Desync Log (and notified, if enabled) first.
+When a device is out of step with its group (a command it missed, or it came back from being offline), the app writes the group's state to it again. This runs after a failed sync and on every health check (10 minutes), at most once every 20 s per device. The failure is logged once in the Desync Log when it starts, and its recovery once when it ends. A push notification (if enabled) is sent only when the device is still out of step after the app tried to fix it, so a device that just answered late does not raise an alarm.
 
 ---
 
@@ -146,7 +146,7 @@ Use **Copy to Clipboard** to share the log for troubleshooting, or **Clear Log**
 
 The Flow cards below are **deprecated**: they no longer appear when creating new Flows, but Flows that already use them keep working. Sync recovery is automatic (startup alignment, a health check every 10 minutes that writes the group's state to a device that is out of step), and failures are shown in the Desync Log and, if enabled, as a push notification.
 
-- **Trigger — "A device failed to sync"** — fires when a device fails to reach the expected state. Tokens: device name, expected state, actual state.
+- **Trigger — "A device failed to sync"** — fires when a device stays out of step after the app tried to fix it. Tokens: device name, expected state, actual state (`?` if unknown).
 - **Condition — "Group is fully synced"** — true when every device matches the group state (no pending failures or offline devices).
 - **Action — "Force resync"** — re-sends the current group state to all devices.
 

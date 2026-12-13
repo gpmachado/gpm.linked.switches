@@ -142,8 +142,6 @@ module.exports = class SwitchSyncApp extends Homey.App {
       for (const device of driver.getDevices()) {
         if (typeof device._refreshStatusCapabilities === 'function') {
           await device._refreshStatusCapabilities();
-        } else if (typeof device._renderAllSubCapabilities === 'function') {
-          await device._renderAllSubCapabilities();
         }
       }
     }

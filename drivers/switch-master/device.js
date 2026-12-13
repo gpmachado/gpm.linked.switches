@@ -384,8 +384,10 @@ class SwitchMasterDevice extends LinkedGroupDevice {
 
     const capId = this._statusCapId(index);
     if (!this.hasCapability(capId)) return;
-    await this.setCapabilityValue(capId, this._statusCapText(deviceId, value)).catch(() => {});
-    this._debug('status update', { capId, deviceId, status: this._statusCapText(deviceId, value) });
+    const status = this._statusCapText(deviceId, value);
+    if (this.getCapabilityValue(capId) === status) return;
+    await this.setCapabilityValue(capId, status).catch(() => {});
+    this._debug('status update', { capId, deviceId, status });
   }
 
   _controlCapId(index) {

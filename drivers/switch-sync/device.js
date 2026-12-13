@@ -10,6 +10,9 @@ const VERIFY_DELAY_EXTRA_MS = 5000;
 // Discard expected-state entries older than this (stale after user changes things)
 const EXPECTED_STATE_TTL_MS = 5 * 60 * 1000;
 
+// Auto-heal does not retry the same device more often than this.
+const HEAL_COOLDOWN_MS = 20000;
+
 class SwitchSyncDevice extends LinkedGroupDevice {
 
   async onInit() {
@@ -21,22 +24,18 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     this._listeners   = new Map();
     this._deviceNames = new Map();
 
-    // Devices offline during propagation: deviceId → targetValue
-    this._pendingOffline = new Map();
-
-    // Health monitor: deviceId → { value, timestamp, verified, syncedAt? }
+    // Health monitor: deviceId → { value, timestamp, verified, syncedAt?, offline? }.
+    // An entry with `offline: true` is a command waiting for the device to come back.
     this._expectedStates = new Map();
 
-    // Devices already notified as desynced — avoid notification spam
-    this._notifiedDesyncs = new Set();
-
-    // Auto-heal cooldowns: deviceId → timestamp of last heal attempt
-    this._healCooldowns = new Map();
-
-    // Active health-check desyncs: deviceId → { expected, actual, startedAt, repeatCount }
-    // Dedup the health-check log so a stuck device logs once (opened) and once (resolved),
-    // not one identical entry every cycle.
+    // Devices out of step with the group, one record each, from the post-command check or
+    // the health check: deviceId → { expected, actual, startedAt, repeatCount, checked,
+    // lastHealAt, notified }. A device is logged once when it goes out of step and once when
+    // it recovers; it is notified once, and only if the heal did not fix it.
     this._activeDesyncs = new Map();
+
+    // Check that follows a heal, to see whether it worked
+    this._healCheckTimer = null;
 
     // Flow trigger fired when a device fails to reach the expected state
     this._desyncTriggerCard = this.homey.flow.getDeviceTriggerCard('group_desynced');
@@ -85,7 +84,11 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     this._listeners.clear();
     const prevNames = new Map(this._deviceNames);
     this._deviceNames.clear();
-    this._expectedStates.clear();
+    // A command waiting for an offline device survives a re-subscribe; in-flight
+    // expectations do not.
+    for (const [deviceId, exp] of this._expectedStates) {
+      if (!exp.offline) this._expectedStates.delete(deviceId);
+    }
     this._lastPropagatedValue = null;
     this._pendingReportContext = null;
 
@@ -226,7 +229,8 @@ class SwitchSyncDevice extends LinkedGroupDevice {
   async _removeGhostDevice(deviceId, deviceName) {
     const deviceIds = (this.getStoreValue('deviceIds') || []).filter(id => id !== deviceId);
     await this.setStoreValue('deviceIds', deviceIds);
-    this._pendingOffline.delete(deviceId);
+    this._expectedStates.delete(deviceId);
+    this._activeDesyncs.delete(deviceId);
     const ghostName = deviceName || this._deviceNames.get(deviceId) || deviceId;
     const remaining = deviceIds.length;
     const degraded = remaining >= 2;
@@ -302,13 +306,6 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     }
   }
 
-  async _renderAllSubCapabilities() {
-    const deviceIds = this.getStoreValue('deviceIds') || [];
-    for (let i = 0; i < deviceIds.length; i++) {
-      await this._renderSubCapability(i, deviceIds[i]);
-    }
-  }
-
   _subCapStatus(deviceId) {
     const entry = this._listeners.get(deviceId);
     const v = entry ? entry.onoffInstance.value : null;
@@ -325,7 +322,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     if (i === -1) return;
     const capId = `subdevice_switch.${i + 1}`;
     if (!this.hasCapability(capId)) return;
-    this.setCapabilityValue(capId, this._subCapStatus(deviceId)).catch(() => {});
+    const status = this._subCapStatus(deviceId);
+    if (this.getCapabilityValue(capId) === status) return;
+    this.setCapabilityValue(capId, status).catch(() => {});
   }
 
   // ─── Auto-heal: retry desynced devices directly (no _propagate) ─────────
@@ -338,9 +337,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
   async _autoHealNow(desynced) {
     const now        = Date.now();
     const suppressMs = this._suppressMs();
-    const COOLDOWN   = 20000;
     // Read now, not when the desync was found: a toggle may have changed the group since.
     const expected   = this.getCapabilityValue('onoff');
+    let healed = false;
 
     for (const { deviceId, name } of desynced) {
       // Skip if a propagation is still in flight for this device
@@ -350,9 +349,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
         continue;
       }
 
-      // Cooldown: don't retry the same device within 20s
-      const lastHeal = this._healCooldowns.get(deviceId) || 0;
-      if (now - lastHeal < COOLDOWN) {
+      // Cooldown: don't retry the same device too often
+      const info = this._activeDesyncs.get(deviceId);
+      if (info && info.lastHealAt && now - info.lastHealAt < HEAL_COOLDOWN_MS) {
         this._debug(`auto-heal skipped "${name}" — cooldown`);
         continue;
       }
@@ -361,19 +360,56 @@ class SwitchSyncDevice extends LinkedGroupDevice {
       if (!entry || !entry.device.available) continue;
       if (entry.onoffInstance.value === expected) continue;
 
-      this._healCooldowns.set(deviceId, now);
+      if (info) info.lastHealAt = now;
+      healed = true;
       this._debug(`auto-heal: "${name}" -> ${expected ? 'ON' : 'OFF'}`);
       await this._setDeviceValue(entry.device, deviceId, expected, suppressMs);
     }
+
+    // Check again once the device had time to answer: a device the heal did not fix is
+    // notified then.
+    if (healed) {
+      if (this._healCheckTimer) this.homey.clearTimeout(this._healCheckTimer);
+      this._healCheckTimer = this.homey.setTimeout(() => {
+        this._healCheckTimer = null;
+        this._verifyGroupHealth().catch(err => this.error(`[${this.getName()}] Health check error: ${err.message}`));
+      }, this._healSettleMs() + 500);
+    }
   }
 
-  // ─── Mark a previously-desynced device as back in sync ───────────────────
+  // Time a device gets to reach the commanded state before it counts as not reached.
+  _healSettleMs() {
+    return this._suppressMs() + VERIFY_DELAY_EXTRA_MS;
+  }
 
+  // ─── Desync records ──────────────────────────────────────────────────────
+
+  // Records a device found out of step. `checked`: found by the health check (else by the
+  // post-command check). Returns the record and whether it is new.
+  _openDesync(d, now, checked) {
+    const info = this._activeDesyncs.get(d.deviceId);
+    if (info) {
+      info.actual = d.actual;
+      return { info, isNew: false };
+    }
+    const created = { expected: d.expected, actual: d.actual, startedAt: now, repeatCount: 0, checked, lastHealAt: 0, notified: false };
+    this._activeDesyncs.set(d.deviceId, created);
+    return { info: created, isNew: true };
+  }
+
+  // A device confirmed the group state: close its record and log the recovery once.
   _markSynced(deviceId) {
-    if (!this._notifiedDesyncs.has(deviceId)) return;
-    this._notifiedDesyncs.delete(deviceId);
+    const info = this._activeDesyncs.get(deviceId);
+    if (!info) return;
+    this._activeDesyncs.delete(deviceId);
     const name = this._deviceNames.get(deviceId) || deviceId;
     this._debug(`"${name}" back in sync`);
+    this._addSyncReport({
+      value:     this.getCapabilityValue('onoff'),
+      devices:   [{ name, synced: true, recovered: true, durationMs: Date.now() - info.startedAt, repeatCount: info.repeatCount }],
+      hasError:  false,
+      important: true, // keep in the log even in errors-only mode — it closes a prior failure
+    });
   }
 
   // ─── Incoming: linked device changed (physical or remote) ─────────────────
@@ -381,15 +417,15 @@ class SwitchSyncDevice extends LinkedGroupDevice {
   async _onLinkedDeviceChanged(sourceId, sourceName, value) {
 
     // Device was offline during propagation and just reconnected
-    const pendingEntry = this._pendingOffline.get(sourceId);
-    if (pendingEntry !== undefined) {
-      const { value: pendingValue } = pendingEntry;
+    const pendingEntry = this._expectedStates.get(sourceId);
+    if (pendingEntry && pendingEntry.offline) {
+      const pendingValue = pendingEntry.value;
       if (pendingValue === value) {
         this._debug(`"${sourceName}" back online already in sync (${value})`);
-        this._pendingOffline.delete(sourceId);
+        this._expectedStates.delete(sourceId);
       } else {
         this._debug(`"${sourceName}" back online, syncing to ${pendingValue}`);
-        this._pendingOffline.delete(sourceId);
+        this._expectedStates.delete(sourceId);
         const entry = this._listeners.get(sourceId);
         if (entry) {
           const suppressMs = this._suppressMs();
@@ -495,12 +531,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
 
       if (!device.available) {
         this._debug('offline queued', { device: device.name, value });
-        this._pendingOffline.set(deviceId, { value, timestamp: Date.now() });
         this._expectedStates.set(deviceId, { value, timestamp: Date.now(), verified: false, offline: true });
         continue;
       }
-      // Reachable again: this newer command replaces the one it missed.
-      this._pendingOffline.delete(deviceId);
 
       // Stagger non-primary devices to avoid Zigbee congestion.
       const staggerMs = (deviceId === primaryId || index === 0) ? 0 : SLAVE_STAGGER_MS;
@@ -526,7 +559,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     await Promise.all(writes);
 
     // Group state changed — refresh the ⚠ markers of devices that didn't echo
-    for (const deviceId of deviceIds) this._updateSubCapStatus(deviceId);
+    if (this._shouldShowDeviceStatus()) {
+      for (const deviceId of deviceIds) this._updateSubCapStatus(deviceId);
+    }
 
     // Schedule a single post-propagation verify, reset if another propagation comes first
     if (this._verifyTimer) this.homey.clearTimeout(this._verifyTimer);
@@ -572,12 +607,13 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     const desynced = [];
 
     for (const [deviceId, exp] of this._expectedStates) {
+      // A command waiting for an offline device has its own 1-hour expiry (health check).
+      if (exp.offline) continue;
+
       if (now - exp.timestamp > EXPECTED_STATE_TTL_MS) {
         this._expectedStates.delete(deviceId);
         continue;
       }
-
-      if (exp.offline) continue;
 
       const entry = this._listeners.get(deviceId);
       if (!entry) continue;
@@ -607,6 +643,8 @@ class SwitchSyncDevice extends LinkedGroupDevice {
 
     if (desynced.length > 0) {
       this.error(`[${this.getName()}] Post-propagation desync: ${desynced.map(d => d.name).join(', ')}`);
+      // Already in the report above: the records are opened unlogged.
+      for (const d of desynced) this._openDesync(d, now, false);
       await this._notifyDesynced(desynced);
       await this._autoHeal(desynced);
       // On-demand health check — may attempt re-subscription for stale listeners
@@ -615,7 +653,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
 
     // Remove verified entries so the health check can detect any future drift freely.
     // Unverified entries (still desynced) are also removed — health check will catch them next cycle.
-    // Offline entries stay so _pendingOffline can resolve them later.
+    // Offline entries stay so the device's return can resolve them.
     for (const [deviceId, exp] of this._expectedStates) {
       if (!exp.offline) this._expectedStates.delete(deviceId);
     }
@@ -626,10 +664,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
   async _verifyGroupHealth() {
     // Expire stale pending-offline entries (device removed or unreachable too long)
     const now = Date.now();
-    for (const [deviceId, { timestamp }] of this._pendingOffline) {
-      if (now - timestamp > PENDING_OFFLINE_TTL_MS) {
+    for (const [deviceId, exp] of this._expectedStates) {
+      if (exp.offline && now - exp.timestamp > PENDING_OFFLINE_TTL_MS) {
         this._debug(`pending offline expired for "${this._deviceNames.get(deviceId) || deviceId}"`);
-        this._pendingOffline.delete(deviceId);
         this._expectedStates.delete(deviceId);
       }
     }
@@ -650,7 +687,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
 
     const virtualValue = this.getCapabilityValue('onoff');
     const desynced = [];
-    const desyncedIds = new Set();
+    const inSyncIds = new Set();
 
     for (const [deviceId, { device, onoffInstance }] of this._listeners) {
       if (!device.available) continue;
@@ -658,32 +695,25 @@ class SwitchSyncDevice extends LinkedGroupDevice {
       const deviceValue = onoffInstance.value;
       if (deviceValue === null || deviceValue === undefined) continue;
       // Back without a callback, already on the value it missed: nothing is pending any more.
-      const pending = this._pendingOffline.get(deviceId);
-      if (pending && pending.value === deviceValue) {
-        this._pendingOffline.delete(deviceId);
-        const offlineExp = this._expectedStates.get(deviceId);
-        if (offlineExp && offlineExp.offline) this._expectedStates.delete(deviceId);
+      const pending = this._expectedStates.get(deviceId);
+      if (pending && pending.offline && pending.value === deviceValue) {
+        this._expectedStates.delete(deviceId);
       }
       // Skip only if a propagation is still in flight (not yet verified)
       const exp = this._expectedStates.get(deviceId);
       if (exp && !exp.verified) continue;
       if (deviceValue !== virtualValue) {
         desynced.push({ deviceId, name: device.name, expected: virtualValue, actual: deviceValue });
-        desyncedIds.add(deviceId);
+      } else {
+        inSyncIds.add(deviceId);
       }
     }
 
-    // Clear resolved desyncs from notification history
-    for (const id of this._notifiedDesyncs) {
-      if (!desyncedIds.has(id)) this._markSynced(id);
-    }
-
-    // Detect recoveries: tracked desyncs that are now available and back in sync
+    // Detect recoveries: only a device seen on the group state now. One that is offline,
+    // unknown or still being written keeps its record.
     const recovered = [];
     for (const [deviceId, info] of this._activeDesyncs) {
-      if (desyncedIds.has(deviceId)) continue;
-      const entry = this._listeners.get(deviceId);
-      if (!entry || !entry.device.available) continue; // still offline → keep pending
+      if (!inSyncIds.has(deviceId)) continue;
       recovered.push({
         name:        this._deviceNames.get(deviceId) || deviceId,
         durationMs:  now - info.startedAt,
@@ -704,16 +734,20 @@ class SwitchSyncDevice extends LinkedGroupDevice {
 
     if (desynced.length === 0) return;
 
-    // Split current desyncs into newly-opened vs ongoing repeats — only log the new ones
+    // Split current desyncs into new ones and ongoing repeats. A record the post-command
+    // check opened is new to the health check (it may re-subscribe) but already logged.
     const newDesyncs = [];
+    const unlogged = [];
     for (const d of desynced) {
-      const info = this._activeDesyncs.get(d.deviceId);
-      if (info) {
-        info.repeatCount++;
-        info.actual     = d.actual;
-      } else {
-        this._activeDesyncs.set(d.deviceId, { expected: d.expected, actual: d.actual, startedAt: now, repeatCount: 0 });
+      const { info, isNew } = this._openDesync(d, now, true);
+      if (isNew) {
         newDesyncs.push(d);
+        unlogged.push(d);
+      } else if (!info.checked) {
+        info.checked = true;
+        newDesyncs.push(d);
+      } else {
+        info.repeatCount++;
       }
     }
 
@@ -724,48 +758,58 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     if (newDesyncs.length > 0 && canResubscribe) {
       this._lastResubscribeAt = now;
       this.error(`[${this.getName()}] Re-subscribing due to desync: ${newDesyncs.map(d => d.name).join(', ')}`);
-      this._addSyncReport({
-        value:     virtualValue,
-        devices:   newDesyncs.map(d => ({ name: d.name, synced: false, expected: d.expected, actual: d.actual })),
-        hasError:  true,
-        important: true,
-        note:      this.homey.__('sync.resubscribe_attempted'),
-      });
+      if (unlogged.length > 0) {
+        this._addSyncReport({
+          value:     virtualValue,
+          devices:   unlogged.map(d => ({ name: d.name, synced: false, expected: d.expected, actual: d.actual })),
+          hasError:  true,
+          important: true,
+          note:      this.homey.__('sync.resubscribe_attempted'),
+        });
+      }
       await this.reloadConfiguration();
-    } else if (newDesyncs.length > 0) {
-      this.error(`[${this.getName()}] Health check: ${newDesyncs.length} new desync(s) — ${newDesyncs.map(d => `${d.name}(${d.actual ? 'ON' : 'OFF'})`).join(', ')}`);
+    } else if (unlogged.length > 0) {
+      this.error(`[${this.getName()}] Health check: ${unlogged.length} new desync(s) — ${unlogged.map(d => `${d.name}(${d.actual ? 'ON' : 'OFF'})`).join(', ')}`);
       this._addSyncReport({
         value:     virtualValue,
-        devices:   newDesyncs.map(d => ({ name: d.name, synced: false, expected: d.expected, actual: d.actual })),
+        devices:   unlogged.map(d => ({ name: d.name, synced: false, expected: d.expected, actual: d.actual })),
         hasError:  true,
       });
     }
 
-    // Notification + heal run on the full desync set — they self-dedup (notify history / 20s cooldown)
+    // Notification + heal run on the full desync set — they self-dedup (notified flag / cooldown)
     await this._notifyDesynced(desynced);
     await this._autoHeal(desynced);
   }
 
-  // ─── Notify desync — once per device until resolved ──────────────────────
+  // ─── Notify desync — once per device, only when the heal did not fix it ──
 
   async _notifyDesynced(desynced) {
-    const newDesyncs = desynced.filter(d => !this._notifiedDesyncs.has(d.deviceId));
+    const now = Date.now();
+    const settleMs = this._healSettleMs();
+    const newDesyncs = desynced.filter(d => {
+      const info = this._activeDesyncs.get(d.deviceId);
+      return info && !info.notified && info.lastHealAt > 0 && now - info.lastHealAt >= settleMs;
+    });
     if (newDesyncs.length === 0) return;
 
-    newDesyncs.forEach(d => this._notifiedDesyncs.add(d.deviceId));
+    for (const d of newDesyncs) this._activeDesyncs.get(d.deviceId).notified = true;
+
+    // ON/OFF, or '?' when the device has not reported a state
+    const label = value => (typeof value === 'boolean' ? (value ? 'ON' : 'OFF') : '?');
 
     // Fire the Flow trigger regardless of the push-notification setting — separate channels
     for (const d of newDesyncs) {
       this._desyncTriggerCard.trigger(this, {
         device_name:    d.name,
-        expected_state: d.expected ? 'ON' : 'OFF',
-        actual_state:   d.actual ? 'ON' : 'OFF',
+        expected_state: label(d.expected),
+        actual_state:   label(d.actual),
       }).catch(err => this.error(`[${this.getName()}] group_desynced trigger error: ${err.message}`));
     }
 
     if (!this.getSetting('notify_on_desync')) return;
 
-    const state = value => this.homey.__(value ? 'sync.on' : 'sync.off');
+    const state = value => (typeof value === 'boolean' ? this.homey.__(value ? 'sync.on' : 'sync.off') : '?');
     const names = newDesyncs.map(d => this.homey.__('sync.notification_device')
       .replace('{name}', () => d.name)
       .replace('{actual}', () => state(d.actual))
@@ -785,7 +829,11 @@ class SwitchSyncDevice extends LinkedGroupDevice {
   // ─── Public API (used by Flow conditions and actions) ─────────────────────
 
   isGroupSynced() {
-    return this._notifiedDesyncs.size === 0 && this._pendingOffline.size === 0;
+    if (this._activeDesyncs.size > 0) return false;
+    for (const exp of this._expectedStates.values()) {
+      if (exp.offline) return false;
+    }
+    return true;
   }
 
   async forceResync() {
@@ -805,15 +853,14 @@ class SwitchSyncDevice extends LinkedGroupDevice {
 
     this._disposeGroupState();
     if (this._verifyTimer) this.homey.clearTimeout(this._verifyTimer);
+    if (this._healCheckTimer) this.homey.clearTimeout(this._healCheckTimer);
 
     for (const { onoffInstance } of this._listeners.values()) {
       try { onoffInstance.destroy(); } catch (_) {}
     }
     this._listeners.clear();
 
-    this._pendingOffline.clear();
     this._expectedStates.clear();
-    this._notifiedDesyncs.clear();
     this._activeDesyncs.clear();
   }
 
