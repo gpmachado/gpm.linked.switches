@@ -55,5 +55,8 @@
   },
   "1.1.9": {
     "en": "Linked Switch: turning a group on or off from its card no longer leaves a false ⚠ next to devices that followed it. The ⚠ is now shown only when a device really differs from the group"
+  },
+  "1.1.10": {
+    "en": "Turns off verbose logging that was left on in 1.1.9."
   }
 }
