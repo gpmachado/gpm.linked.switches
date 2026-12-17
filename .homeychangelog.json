@@ -52,5 +52,8 @@
   },
   "1.1.8": {
     "en": "Fewer false alarms. The desync push notification is now sent only when a device stays out of step after the app tried to fix it, so a device that just answered late no longer leaves an alarm in your timeline. Each problem is logged once in the Desync Log when it starts and once when it is resolved, without duplicate entries. A device whose state is unknown is shown as \"?\" instead of \"Off\", and the notification uses the app's name, Linked Switches. Card status lines are only updated when they change, and a command waiting for an offline device is kept until it comes back."
+  },
+  "1.1.9": {
+    "en": "Linked Switch: turning a group on or off from its card no longer leaves a false ⚠ next to devices that followed it. The ⚠ is now shown only when a device really differs from the group"
   }
 }
