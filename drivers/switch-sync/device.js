@@ -471,6 +471,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     if (this._isBootSync) return;
 
     this._debug(`binding set to ${value ? 'ON' : 'OFF'} via UI/Flow`);
+    // Homey stores the new value only after this listener resolves; store it now so the
+    // status lines rendered during propagation compare against it, not the old one.
+    await this.setCapabilityValue('onoff', value).catch(err => this.error(`[${this.getName()}] setCapabilityValue error: ${err.message}`));
     await this._propagate(value, null);
   }
 
