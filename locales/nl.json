@@ -39,6 +39,7 @@
   },
   "error": {
     "missing_devices": "gekoppeld(e) apparaat/apparaten niet meer gevonden. Herstel deze groep.",
+    "not_allowed_devices": "gekoppeld(e) apparaat/apparaten niet toegestaan. Selecteer ze bij de machtigingen van deze app in Homey.",
     "min_devices": "Groep heeft minimaal 2 apparaten nodig. Herstel deze groep."
   },
   "settings": {

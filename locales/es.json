@@ -39,6 +39,7 @@
   },
   "error": {
     "missing_devices": "dispositivo(s) vinculado(s) no encontrado(s). Por favor, repara este grupo.",
+    "not_allowed_devices": "dispositivo(s) vinculado(s) sin permiso. Selecciónalos en los permisos de esta app en Homey.",
     "min_devices": "El grupo necesita al menos 2 dispositivos. Por favor, repara este grupo."
   },
   "settings": {

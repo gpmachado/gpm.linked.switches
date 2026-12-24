@@ -58,5 +58,13 @@
   },
   "1.1.10": {
     "en": "Turns off verbose logging that was left on in 1.1.9."
+  },
+  "1.1.11": {
+    "en": "The app now asks only for the permissions it uses: read and control devices, and read zones. Homey applies this from version 13.7.1. A linked device you have not allowed the app to use now stays in its group, and the card tells you to allow it, instead of the device being removed from the group.",
+    "de": "Die App fordert jetzt nur noch die Berechtigungen an, die sie nutzt: Geräte lesen und steuern sowie Zonen lesen. Homey wendet dies ab Version 13.7.1 an. Ein verknüpftes Gerät, das für die App nicht freigegeben ist, bleibt jetzt in seiner Gruppe, und die Karte weist darauf hin, statt dass das Gerät aus der Gruppe entfernt wird.",
+    "es": "La app ahora solo pide los permisos que usa: leer y controlar dispositivos, y leer zonas. Homey lo aplica a partir de la versión 13.7.1. Un dispositivo vinculado que no has permitido usar a la app ahora permanece en su grupo, y la tarjeta te avisa para que lo permitas, en lugar de eliminarse del grupo.",
+    "fr": "L'app ne demande désormais que les autorisations qu'elle utilise : lire et contrôler les appareils, et lire les zones. Homey l'applique à partir de la version 13.7.1. Un appareil lié que vous n'avez pas autorisé reste maintenant dans son groupe, et la carte vous invite à l'autoriser, au lieu d'être retiré du groupe.",
+    "it": "L'app ora chiede solo le autorizzazioni che usa: leggere e controllare i dispositivi e leggere le zone. Homey lo applica dalla versione 13.7.1. Un dispositivo collegato che non hai autorizzato ora resta nel suo gruppo e la scheda ti avvisa di autorizzarlo, invece di essere rimosso dal gruppo.",
+    "nl": "De app vraagt nu alleen de machtigingen die hij gebruikt: apparaten lezen en bedienen, en zones lezen. Homey past dit toe vanaf versie 13.7.1. Een gekoppeld apparaat dat je niet voor de app hebt toegestaan, blijft nu in de groep en de kaart vraagt je het toe te staan, in plaats van dat het uit de groep wordt verwijderd."
   }
 }

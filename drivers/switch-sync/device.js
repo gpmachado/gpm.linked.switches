@@ -84,6 +84,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     this._listeners.clear();
     const prevNames = new Map(this._deviceNames);
     this._deviceNames.clear();
+    this._notAllowed.clear();
     // A command waiting for an offline device survives a re-subscribe; in-flight
     // expectations do not.
     for (const [deviceId, exp] of this._expectedStates) {
@@ -127,7 +128,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
         this._debug(`subscribed "${name}"`);
       } catch (err) {
         this.error(`[${this.getName()}] Could not subscribe "${deviceId}": ${err.message}`);
-        missingCount++;
+        if (!this._noteIfNotAllowed(deviceId, err, persistedNames[deviceId])) missingCount++;
       }
     }
 
@@ -135,6 +136,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     const ghosts = [];
     const now = Date.now();
     for (const deviceId of deviceIds) {
+      if (this._notAllowed.has(deviceId)) continue;
       if (!this._listeners.has(deviceId)) {
         if (this._confirmSubscribeFailure(deviceId, now)) ghosts.push(deviceId);
       } else {
@@ -158,6 +160,8 @@ class SwitchSyncDevice extends LinkedGroupDevice {
 
     if (missingCount > 0) {
       await this.setUnavailable(`${missingCount} ${this.homey.__('error.missing_devices')}`).catch(() => {});
+    } else if (this._notAllowed.size > 0) {
+      await this.setUnavailable(`${this._notAllowed.size} ${this.homey.__('error.not_allowed_devices')}`).catch(() => {});
     } else if (this._listeners.size < 2) {
       await this.setUnavailable(this.homey.__('error.min_devices')).catch(() => {});
     } else {
@@ -165,7 +169,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     }
 
     // Unconditional one-line summary — visible in diagnostic reports even with debug off.
-    this.log(`[${this.getName()}] Ready: ${this._listeners.size}/${deviceIds.length} device(s) linked${missingCount > 0 ? `, ${missingCount} missing` : ''}`);
+    this.log(`[${this.getName()}] Ready: ${this._listeners.size}/${deviceIds.length} device(s) linked${missingCount > 0 ? `, ${missingCount} missing` : ''}${this._notAllowed.size > 0 ? `, ${this._notAllowed.size} not allowed` : ''}`);
 
     await this._syncSubCapabilities(deviceIds);
 
@@ -680,7 +684,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     // This can happen when a device endpoint silently loses its capability instance.
     // Cooldown prevents excessive re-subscriptions on flaky networks.
     const canResubscribe = now - this._lastResubscribeAt > this._resubscribeCooldown;
-    const missingListeners = deviceIds.filter(id => !this._listeners.has(id));
+    const missingListeners = deviceIds.filter(id => !this._listeners.has(id) && !this._notAllowed.has(id));
     if (missingListeners.length > 0 && canResubscribe) {
       this._lastResubscribeAt = now;
       this.error(`[${this.getName()}] Re-subscribing ${missingListeners.length} missing listener(s): ${missingListeners.map(id => this._deviceNames.get(id) || id).join(', ')}`);

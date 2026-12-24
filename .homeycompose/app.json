@@ -25,6 +25,11 @@
   "permissions": [
     "homey:manager:api"
   ],
+  "apiScopes": [
+    "homey.device.control",
+    "homey.device.readonly",
+    "homey.zone.readonly"
+  ],
   "settings": [
     {
       "id": "show_device_status",

@@ -88,6 +88,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     this._master = null;
     this._slaves.clear();
     this._deviceNames.clear();
+    this._notAllowed.clear();
     this._suppress.clear();
 
     const masterDeviceId = this.getStoreValue('masterDeviceId');
@@ -116,7 +117,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
         this._debug('subscribe', { role: 'master', device: name, deviceId: masterDeviceId });
       } catch (err) {
         this.error(`[${this.getName()}] Could not subscribe master "${masterDeviceId}": ${err.message}`);
-        missingCount++;
+        if (!this._noteIfNotAllowed(masterDeviceId, err, persistedNames[masterDeviceId])) missingCount++;
       }
     }
 
@@ -139,7 +140,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
         this._debug('subscribe', { role: 'slave', device: name, deviceId });
       } catch (err) {
         this.error(`[${this.getName()}] Could not subscribe slave "${deviceId}": ${err.message}`);
-        missingCount++;
+        if (!this._noteIfNotAllowed(deviceId, err, persistedNames[deviceId])) missingCount++;
       }
     }
 
@@ -147,7 +148,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     const now = Date.now();
 
     // Master can't be auto-removed (the group requires one) — just warn once.
-    if (masterDeviceId && !this._master) {
+    if (masterDeviceId && !this._master && !this._notAllowed.has(masterDeviceId)) {
       const prior = this._subscribeFailures.get(masterDeviceId);
       if (!(prior && prior.reported) && this._confirmSubscribeFailure(masterDeviceId, now)) {
         this._subscribeFailures.get(masterDeviceId).reported = true;
@@ -160,6 +161,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     // Slaves can be auto-removed, same as a Linked Switch group member.
     const ghostSlaves = [];
     for (const deviceId of slaveIds) {
+      if (this._notAllowed.has(deviceId)) continue;
       if (!this._slaves.has(deviceId)) {
         if (this._confirmSubscribeFailure(deviceId, now)) ghostSlaves.push(deviceId);
       } else {
@@ -190,6 +192,8 @@ class SwitchMasterDevice extends LinkedGroupDevice {
 
     if (missingCount > 0) {
       await this.setUnavailable(`${missingCount} ${this.homey.__('error.missing_devices')}`).catch(() => {});
+    } else if (this._notAllowed.size > 0) {
+      await this.setUnavailable(`${this._notAllowed.size} ${this.homey.__('error.not_allowed_devices')}`).catch(() => {});
     } else if (!this._master) {
       await this.setUnavailable(this.homey.__('master_wizard.err_master_required')).catch(() => {});
     } else if (this._slaves.size < MIN_SLAVES) {
@@ -201,7 +205,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     }
 
     // Unconditional one-line summary — visible in diagnostic reports even with debug off.
-    this.log(`[${this.getName()}] Ready: master ${this._master ? 'ok' : 'MISSING'}, ${this._slaves.size}/${slaveIds.length} slave(s) linked${missingCount > 0 ? `, ${missingCount} missing` : ''}`);
+    this.log(`[${this.getName()}] Ready: master ${this._master ? 'ok' : 'MISSING'}, ${this._slaves.size}/${slaveIds.length} slave(s) linked${missingCount > 0 ? `, ${missingCount} missing` : ''}${this._notAllowed.size > 0 ? `, ${this._notAllowed.size} not allowed` : ''}`);
 
     await this._syncControlCapabilities(masterDeviceId, slaveIds);
     await this._syncStatusCapabilities(masterDeviceId, slaveIds);
@@ -253,8 +257,8 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     if (!canResubscribe) return;
 
     const masterDeviceId = this.getStoreValue('masterDeviceId');
-    const masterMissing = Boolean(masterDeviceId) && !this._master;
-    const missingSlaves = (this.getStoreValue('deviceIds') || []).filter(id => !this._slaves.has(id));
+    const masterMissing = Boolean(masterDeviceId) && !this._master && !this._notAllowed.has(masterDeviceId);
+    const missingSlaves = (this.getStoreValue('deviceIds') || []).filter(id => !this._slaves.has(id) && !this._notAllowed.has(id));
 
     if (masterMissing || missingSlaves.length > 0) {
       this._lastResubscribeAt = now;

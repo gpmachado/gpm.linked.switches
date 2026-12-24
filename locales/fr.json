@@ -39,6 +39,7 @@
   },
   "error": {
     "missing_devices": "appareil(s) lié(s) introuvable(s). Veuillez réparer ce groupe.",
+    "not_allowed_devices": "appareil(s) lié(s) non autorisé(s). Sélectionnez-les dans les autorisations de cette app dans Homey.",
     "min_devices": "Le groupe nécessite au moins 2 appareils. Veuillez réparer ce groupe."
   },
   "settings": {
