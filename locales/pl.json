@@ -25,7 +25,7 @@
     "err_name": "Wpisz nazwę grupy.",
     "err_create": "Błąd podczas tworzenia grupy.",
     "err_load": "Błąd podczas ładowania urządzeń.",
-    "err_device_conflict": "Co najmniej jedno urządzenie jest już używane przez: \"{names}\". Użyj Napraw w tej grupie, aby ją edytować, lub najpierw ją usuń."
+    "err_device_conflict": "Co najmniej jedno urządzenie jest już używane przez: \"{names}\". Użyj opcji Napraw w tej grupie, aby ją edytować, lub najpierw ją usuń."
   },
   "repair": {
     "title": "Edytuj grupę przełączników",
@@ -38,8 +38,8 @@
     "err_primary_not_selected": "Urządzenie główne musi być jednym z wybranych urządzeń."
   },
   "error": {
-    "missing_devices": "powiązanych urządzeń nie znaleziono. Napraw tę grupę.",
-    "not_allowed_devices": "powiązanych urządzeń nie ma uprawnień. Zaznacz je w uprawnieniach tej aplikacji w Homey.",
+    "missing_devices": "Nie znaleziono powiązanych urządzeń: {count}. Napraw tę grupę.",
+    "not_allowed_devices": "Powiązane urządzenia bez uprawnień: {count}. Zaznacz je w uprawnieniach tej aplikacji w Homey.",
     "min_devices": "Grupa wymaga co najmniej 2 urządzeń. Napraw tę grupę."
   },
   "settings": {
@@ -75,7 +75,7 @@
   "master_wizard": {
     "err_min2": "Wybierz co najmniej 2 przełączniki.",
     "err_max9": "Wybierz nie więcej niż 9 przełączników.",
-    "err_device_conflict": "Co najmniej jedno urządzenie jest już używane przez: \"{names}\". Użyj Napraw w tej grupie, aby ją edytować, lub najpierw ją usuń.",
+    "err_device_conflict": "Co najmniej jedno urządzenie jest już używane przez: \"{names}\". Użyj opcji Napraw w tej grupie, aby ją edytować, lub najpierw ją usuń.",
     "virtual_name": "Nazwa urządzenia wirtualnego",
     "master_device": "Przełącznik główny",
     "master_hint": "Opcjonalnie. Wybierz fizyczny przełącznik podłączony bezpośrednio do lampy lub gniazdka, aby był sterowany jako pierwszy. Zostaw puste, jeśli wszystkie przełączniki są pośrednie (np. lampy Hue sterowane włącznikami ściennymi).",
@@ -91,7 +91,7 @@
   },
   "master_pair": {
     "title": "Utwórz Switch Master",
-    "name_placeholder": "np. Scena apartament",
+    "name_placeholder": "np. Scena apartamentu",
     "btn_create": "Utwórz Switch Master",
     "err_name": "Wpisz nazwę urządzenia.",
     "err_create": "Błąd podczas tworzenia Switch Master."

@@ -38,8 +38,8 @@
     "err_primary_not_selected": "Das primäre Gerät muss eines der ausgewählten Geräte sein."
   },
   "error": {
-    "missing_devices": "verknüpfte(s) Gerät(e) nicht mehr gefunden. Bitte diese Gruppe reparieren.",
-    "not_allowed_devices": "verknüpfte(s) Gerät(e) nicht freigegeben. Bitte in den Berechtigungen dieser App in Homey auswählen.",
+    "missing_devices": "{count} verknüpfte(s) Gerät(e) nicht mehr gefunden. Bitte diese Gruppe reparieren.",
+    "not_allowed_devices": "{count} verknüpfte(s) Gerät(e) nicht freigegeben. Bitte in den Berechtigungen dieser App in Homey auswählen.",
     "min_devices": "Gruppe benötigt mindestens 2 Geräte. Bitte diese Gruppe reparieren."
   },
   "settings": {

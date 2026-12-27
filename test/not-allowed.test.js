@@ -25,6 +25,7 @@ test('Linked Switch: a device that is not allowed stays in the group, which says
   const messages = [];
   const reports = [];
   device.setUnavailable = async message => { messages.push(message); };
+  device.homey.__ = key => `{count} ${key}`;
   device.homey.app.addSyncReport = report => reports.push(report);
   const api = await device._api();
   const getDevice = api.devices.getDevice;
@@ -69,7 +70,7 @@ test('Switch Master: a master or slave that is not allowed is neither removed no
   } } };
   const master = new SwitchMasterDevice();
   Object.assign(master, {
-    homey: { ...base.homey, settings: { get() {} }, app: { ...base.homey.app, getHomeyAPI: async () => api, _isSettingEnabled: (v, d) => d } },
+    homey: { ...base.homey, __: key => `{count} ${key}`, settings: { get() {} }, app: { ...base.homey.app, getHomeyAPI: async () => api, _isSettingEnabled: (v, d) => d } },
     getStoreValue: key => store[key],
     setStoreValue: async (key, value) => { store[key] = value; },
     getCapabilities: () => [],

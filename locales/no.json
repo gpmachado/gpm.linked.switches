@@ -38,8 +38,8 @@
     "err_primary_not_selected": "Den primære enheten må være en av de valgte enhetene."
   },
   "error": {
-    "missing_devices": "koblet(e) enhet(er) finnes ikke lenger. Reparer denne gruppen.",
-    "not_allowed_devices": "koblet(e) enhet(er) er ikke tillatt. Velg dem i appens tillatelser i Homey.",
+    "missing_devices": "Koblede enheter som ikke finnes lenger: {count}. Reparer denne gruppen.",
+    "not_allowed_devices": "Koblede enheter som ikke er tillatt: {count}. Velg dem i appens tillatelser i Homey.",
     "min_devices": "Gruppen trenger minst 2 enheter. Reparer denne gruppen."
   },
   "settings": {

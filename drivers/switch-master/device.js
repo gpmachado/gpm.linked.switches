@@ -191,9 +191,9 @@ class SwitchMasterDevice extends LinkedGroupDevice {
     }
 
     if (missingCount > 0) {
-      await this.setUnavailable(`${missingCount} ${this.homey.__('error.missing_devices')}`).catch(() => {});
+      await this.setUnavailable(this.homey.__('error.missing_devices').replace('{count}', missingCount)).catch(() => {});
     } else if (this._notAllowed.size > 0) {
-      await this.setUnavailable(`${this._notAllowed.size} ${this.homey.__('error.not_allowed_devices')}`).catch(() => {});
+      await this.setUnavailable(this.homey.__('error.not_allowed_devices').replace('{count}', this._notAllowed.size)).catch(() => {});
     } else if (!this._master) {
       await this.setUnavailable(this.homey.__('master_wizard.err_master_required')).catch(() => {});
     } else if (this._slaves.size < MIN_SLAVES) {
@@ -275,6 +275,7 @@ class SwitchMasterDevice extends LinkedGroupDevice {
       const isOldOnoffSlave = cap.startsWith('onoff.slave_');
       const isOldMasterSlave = cap.startsWith('master_slave.');
       const isOldGang = cap.startsWith('onoff.gang');
+      // TODO: master_switch is obsolete; drop this check with its definition (see TODO.md).
       const isOldCustomControl = cap.startsWith('master_switch.');
       const isStaleButton = cap.startsWith('master_button.') && !needed.has(cap);
       if (isOldOnoffSlave || isOldMasterSlave || isOldGang || isOldCustomControl || isStaleButton) await this.removeCapability(cap).catch(() => {});

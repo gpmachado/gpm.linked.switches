@@ -38,8 +38,8 @@
     "err_primary_not_selected": "Den primære enhed skal være en af de valgte enheder."
   },
   "error": {
-    "missing_devices": "forbundet/forbundne enhed(er) findes ikke længere. Reparer denne gruppe.",
-    "not_allowed_devices": "forbundet/forbundne enhed(er) er ikke tilladt. Vælg dem i appens tilladelser i Homey.",
+    "missing_devices": "Forbundne enheder, der ikke findes længere: {count}. Reparer denne gruppe.",
+    "not_allowed_devices": "Forbundne enheder, der ikke er tilladt: {count}. Vælg dem i appens tilladelser i Homey.",
     "min_devices": "Gruppen kræver mindst 2 enheder. Reparer denne gruppe."
   },
   "settings": {

@@ -38,8 +38,8 @@
     "err_primary_not_selected": "El dispositivo principal debe ser uno de los dispositivos seleccionados."
   },
   "error": {
-    "missing_devices": "dispositivo(s) vinculado(s) no encontrado(s). Por favor, repara este grupo.",
-    "not_allowed_devices": "dispositivo(s) vinculado(s) sin permiso. Selecciónalos en los permisos de esta app en Homey.",
+    "missing_devices": "{count} dispositivo(s) vinculado(s) no encontrado(s). Por favor, repara este grupo.",
+    "not_allowed_devices": "{count} dispositivo(s) vinculado(s) sin permiso. Selecciónalos en los permisos de esta app en Homey.",
     "min_devices": "El grupo necesita al menos 2 dispositivos. Por favor, repara este grupo."
   },
   "settings": {

@@ -159,9 +159,9 @@ class SwitchSyncDevice extends LinkedGroupDevice {
     await this.setStoreValue('deviceNames', persistedNames).catch(() => {});
 
     if (missingCount > 0) {
-      await this.setUnavailable(`${missingCount} ${this.homey.__('error.missing_devices')}`).catch(() => {});
+      await this.setUnavailable(this.homey.__('error.missing_devices').replace('{count}', missingCount)).catch(() => {});
     } else if (this._notAllowed.size > 0) {
-      await this.setUnavailable(`${this._notAllowed.size} ${this.homey.__('error.not_allowed_devices')}`).catch(() => {});
+      await this.setUnavailable(this.homey.__('error.not_allowed_devices').replace('{count}', this._notAllowed.size)).catch(() => {});
     } else if (this._listeners.size < 2) {
       await this.setUnavailable(this.homey.__('error.min_devices')).catch(() => {});
     } else {
@@ -260,6 +260,7 @@ class SwitchSyncDevice extends LinkedGroupDevice {
       const isOldOnoff     = cap !== 'onoff' && cap.startsWith('onoff.');
       const isStaleStatus  = (cap.startsWith('subdevice_switch.') || cap.startsWith('linked_switch.')) && !neededStatus.has(cap);
       // Per-device buttons were removed in 1.1.7: in a mirror group they did what the group switch does.
+      // TODO: linked_button and linked_switch are obsolete; drop these checks with their definitions (see TODO.md).
       const isOldButton    = cap.startsWith('linked_button.');
       const isOldDevStatus = cap.startsWith('device_status.');
       if (isOldOnoff || isStaleStatus || isOldButton || isOldDevStatus) {

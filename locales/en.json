@@ -38,8 +38,8 @@
     "err_primary_not_selected": "The Primary must be one of the selected devices."
   },
   "error": {
-    "missing_devices": "linked device(s) no longer found. Please repair this group.",
-    "not_allowed_devices": "linked device(s) not allowed. Select them in this app's permissions in Homey.",
+    "missing_devices": "{count} linked device(s) no longer found. Please repair this group.",
+    "not_allowed_devices": "{count} linked device(s) not allowed. Select them in this app's permissions in Homey.",
     "min_devices": "Group needs at least 2 devices. Please repair this group."
   },
   "settings": {
