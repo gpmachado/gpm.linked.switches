@@ -1,0 +1,102 @@
+{
+  "wizard": {
+    "group_name": "Gruppenavn",
+    "devices_to_sync": "Enheter som skal synkroniseres",
+    "hint_min2": "Velg minst 2 enheter med PÅ/AV-funksjon.",
+    "search_placeholder": "Søk etter navn...",
+    "all_zones": "Alle soner",
+    "loading": "Laster inn enheter...",
+    "no_match": "Ingen enheter samsvarer med filteret.",
+    "err_min2": "Velg minst 2 enheter.",
+    "device": "enhet",
+    "devices": "enheter",
+    "selected": "valgt",
+    "primary_label": "Primær",
+    "primary_short": "Pri",
+    "primary_hint": "Valgfritt. Velg enheten som er koblet direkte til lampen eller stikkontakten. Den styres først.",
+    "primary_selected": "Primær valgt",
+    "no_primary": "Ingen primær valgt",
+    "err_max10": "Velg høyst 10 enheter."
+  },
+  "pair": {
+    "title": "Opprett brytergruppe",
+    "name_placeholder": "f.eks. Trapp",
+    "btn_create": "Opprett gruppe",
+    "err_name": "Skriv inn et gruppenavn.",
+    "err_create": "Feil ved oppretting av gruppen.",
+    "err_load": "Feil ved innlasting av enheter.",
+    "err_device_conflict": "Én eller flere enheter brukes allerede av: \"{names}\". Bruk Reparer på den gruppen for å endre den, eller slett den først."
+  },
+  "repair": {
+    "title": "Rediger brytergruppe",
+    "btn_save": "Lagre endringer",
+    "err_save": "Feil ved lagring av gruppen.",
+    "err_load": "Feil ved innlasting av konfigurasjonen.",
+    "err_min2": "Velg minst 2 enheter.",
+    "selected_label": "Valgt nå",
+    "not_found": "finnes ikke lenger",
+    "err_primary_not_selected": "Den primære enheten må være en av de valgte enhetene."
+  },
+  "error": {
+    "missing_devices": "koblet(e) enhet(er) finnes ikke lenger. Reparer denne gruppen.",
+    "not_allowed_devices": "koblet(e) enhet(er) er ikke tillatt. Velg dem i appens tillatelser i Homey.",
+    "min_devices": "Gruppen trenger minst 2 enheter. Reparer denne gruppen."
+  },
+  "settings": {
+    "log_title": "Logg over usynkronisering",
+    "copy": "Kopier til utklippstavlen",
+    "clear": "Tøm logg",
+    "loading": "Laster inn...",
+    "empty": "Ingen usynkroniseringer registrert.",
+    "show_status_label": "Vis underenhetenes status på Linked Switch-kort:",
+    "show_master_status_label": "Vis underenhetenes status på Switch Master-kort:"
+  },
+  "sync": {
+    "virtual_switch": "Virtuell bryter",
+    "health_check": "Helsesjekk",
+    "notification_excerpt": "Linked Switches \"{group}\": {devices}",
+    "on": "På",
+    "off": "Av",
+    "none": "Ingen",
+    "master_command": "Master-kommando",
+    "slave_command": "Slave-kommando",
+    "master_title": "Master: {name}",
+    "master_switch": "Master-bryter",
+    "master_label": "Master",
+    "slaves_label": "Slaver",
+    "device_removed_degraded": "Enhet fjernet — gruppen er begrenset ({remaining} enheter igjen, fungerer fortsatt)",
+    "device_removed_condemned": "Enhet fjernet — gruppen fungerer ikke ({remaining} enhet(er) igjen, må repareres)",
+    "slave_removed_degraded": "Slave fjernet — gruppen er begrenset ({remaining} slave(r) igjen, fungerer fortsatt)",
+    "slave_removed_condemned": "Slave fjernet — gruppen fungerer ikke ({remaining} slave(r) igjen, må repareres)",
+    "resubscribe_attempted": "Automatisk ny tilkobling forsøkt",
+    "master_missing": "Master-enhet mangler — gruppen må repareres",
+    "notification_device": "{name} (er {actual}, forventet {expected})"
+  },
+  "master_wizard": {
+    "err_min2": "Velg minst 2 brytere.",
+    "err_max9": "Velg høyst 9 brytere.",
+    "err_device_conflict": "Én eller flere enheter brukes allerede av: \"{names}\". Bruk Reparer på den gruppen for å endre den, eller slett den først.",
+    "virtual_name": "Navn på virtuell enhet",
+    "master_device": "Primær bryter",
+    "master_hint": "Valgfritt. Velg den fysiske bryteren som er koblet direkte til lampen eller stikkontakten, så styres den først. La stå tomt hvis alle bryterne er indirekte (f.eks. Hue-lamper som styres via veggbrytere).",
+    "slave_devices": "Styrte brytere",
+    "slave_hint": "Velg 2 til 9 brytere som skal styres.",
+    "master": "Primær",
+    "slave": "Styrt",
+    "master_short": "Pri",
+    "slave_short": "Ctl",
+    "master_selected": "Primær bryter valgt",
+    "no_master": "Ingen primær bryter valgt",
+    "err_master_required": "Velg én primær bryter."
+  },
+  "master_pair": {
+    "title": "Opprett Switch Master",
+    "name_placeholder": "f.eks. Suite-scene",
+    "btn_create": "Opprett Switch Master",
+    "err_name": "Skriv inn et enhetsnavn.",
+    "err_create": "Feil ved oppretting av Switch Master."
+  },
+  "master_repair": {
+    "title": "Rediger Switch Master"
+  }
+}

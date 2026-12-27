@@ -18,7 +18,11 @@
     "de": "Verknüpfe und synchronisiere Ein/Aus-Schalter in Gruppen",
     "fr": "Liez et synchronisez des interrupteurs ON/OFF en groupes",
     "es": "Vincula y sincroniza interruptores ON/OFF en grupos",
-    "it": "Collega e sincronizza interruttori ON/OFF in gruppi"
+    "it": "Collega e sincronizza interruttori ON/OFF in gruppi",
+    "sv": "Länka och synkronisera PÅ/AV-brytare i grupper",
+    "no": "Koble og synkroniser PÅ/AV-brytere i grupper",
+    "da": "Forbind og synkroniser TÆND/SLUK-afbrydere i grupper",
+    "pl": "Łącz i synchronizuj przełączniki WŁ./WYŁ. w grupy"
   },
   "category": [
     "tools"
@@ -103,7 +107,11 @@
           "de": "Ein Gerät konnte nicht synchronisiert werden",
           "fr": "Un appareil n'a pas pu se synchroniser",
           "es": "Un dispositivo no pudo sincronizarse",
-          "it": "Un dispositivo non è riuscito a sincronizzarsi"
+          "it": "Un dispositivo non è riuscito a sincronizzarsi",
+          "sv": "En enhet kunde inte synkroniseras",
+          "no": "En enhet kunne ikke synkroniseres",
+          "da": "En enhed kunne ikke synkroniseres",
+          "pl": "Nie udało się zsynchronizować urządzenia"
         },
         "args": [
           {
@@ -122,7 +130,11 @@
               "de": "Gerät",
               "fr": "Appareil",
               "es": "Dispositivo",
-              "it": "Dispositivo"
+              "it": "Dispositivo",
+              "sv": "Enhet",
+              "no": "Enhet",
+              "da": "Enhed",
+              "pl": "Urządzenie"
             },
             "example": "Kitchen Light"
           },
@@ -135,7 +147,11 @@
               "de": "Erwartet",
               "fr": "Attendu",
               "es": "Esperado",
-              "it": "Atteso"
+              "it": "Atteso",
+              "sv": "Förväntat",
+              "no": "Forventet",
+              "da": "Forventet",
+              "pl": "Oczekiwany"
             },
             "example": "ON"
           },
@@ -148,7 +164,11 @@
               "de": "Tatsächlich",
               "fr": "Réel",
               "es": "Real",
-              "it": "Reale"
+              "it": "Reale",
+              "sv": "Faktiskt",
+              "no": "Faktisk",
+              "da": "Faktisk",
+              "pl": "Rzeczywisty"
             },
             "example": "OFF"
           }
@@ -165,7 +185,11 @@
           "de": "Gruppe !{{ist|ist nicht}} vollständig synchronisiert",
           "fr": "Le groupe !{{est|n'est pas}} entièrement synchronisé",
           "es": "El grupo !{{está|no está}} totalmente sincronizado",
-          "it": "Il gruppo !{{è|non è}} completamente sincronizzato"
+          "it": "Il gruppo !{{è|non è}} completamente sincronizzato",
+          "sv": "Gruppen !{{är|är inte}} helt synkroniserad",
+          "no": "Gruppen !{{er|er ikke}} helt synkronisert",
+          "da": "Gruppen !{{er|er ikke}} fuldt synkroniseret",
+          "pl": "Grupa !{{jest|nie jest}} w pełni zsynchronizowana"
         },
         "args": [
           {
@@ -186,7 +210,11 @@
           "de": "Neusynchronisierung erzwingen",
           "fr": "Forcer la resynchronisation",
           "es": "Forzar resincronización",
-          "it": "Forza risincronizzazione"
+          "it": "Forza risincronizzazione",
+          "sv": "Tvinga omsynkronisering",
+          "no": "Tving ny synkronisering",
+          "da": "Gennemtving ny synkronisering",
+          "pl": "Wymuś ponowną synchronizację"
         },
         "args": [
           {
@@ -207,7 +235,11 @@
         "de": "Switch Master",
         "fr": "Switch Master",
         "es": "Switch Master",
-        "it": "Switch Master"
+        "it": "Switch Master",
+        "sv": "Switch Master",
+        "no": "Switch Master",
+        "da": "Switch Master",
+        "pl": "Switch Master"
       },
       "images": {
         "small": "/drivers/switch-master/assets/images/small.png",
@@ -236,7 +268,11 @@
             "de": "Primärschalter",
             "fr": "Interrupteur principal",
             "es": "Interruptor principal",
-            "it": "Interruttore principale"
+            "it": "Interruttore principale",
+            "sv": "Master-brytare",
+            "no": "Master-bryter",
+            "da": "Master-afbryder",
+            "pl": "Przełącznik master"
           },
           "icon": "/drivers/switch-master/assets/icon.svg"
         },
@@ -247,7 +283,11 @@
             "de": "Primär",
             "fr": "Principal",
             "es": "Principal",
-            "it": "Principale"
+            "it": "Principale",
+            "sv": "Master",
+            "no": "Master",
+            "da": "Master",
+            "pl": "Master"
           },
           "icon": "/drivers/switch-master/assets/icon-masterswitch.svg"
         },
@@ -258,7 +298,11 @@
             "de": "Gesteuert 1",
             "fr": "Contrôlé 1",
             "es": "Controlado 1",
-            "it": "Controllato 1"
+            "it": "Controllato 1",
+            "sv": "Slav 1",
+            "no": "Slave 1",
+            "da": "Slave 1",
+            "pl": "Slave 1"
           }
         },
         "master_button.3": {
@@ -268,7 +312,11 @@
             "de": "Gesteuert 2",
             "fr": "Contrôlé 2",
             "es": "Controlado 2",
-            "it": "Controllato 2"
+            "it": "Controllato 2",
+            "sv": "Slav 2",
+            "no": "Slave 2",
+            "da": "Slave 2",
+            "pl": "Slave 2"
           }
         },
         "master_button.4": {
@@ -278,7 +326,11 @@
             "de": "Gesteuert 3",
             "fr": "Contrôlé 3",
             "es": "Controlado 3",
-            "it": "Controllato 3"
+            "it": "Controllato 3",
+            "sv": "Slav 3",
+            "no": "Slave 3",
+            "da": "Slave 3",
+            "pl": "Slave 3"
           }
         },
         "master_button.5": {
@@ -288,7 +340,11 @@
             "de": "Gesteuert 4",
             "fr": "Contrôlé 4",
             "es": "Controlado 4",
-            "it": "Controllato 4"
+            "it": "Controllato 4",
+            "sv": "Slav 4",
+            "no": "Slave 4",
+            "da": "Slave 4",
+            "pl": "Slave 4"
           }
         },
         "master_button.6": {
@@ -298,7 +354,11 @@
             "de": "Gesteuert 5",
             "fr": "Contrôlé 5",
             "es": "Controlado 5",
-            "it": "Controllato 5"
+            "it": "Controllato 5",
+            "sv": "Slav 5",
+            "no": "Slave 5",
+            "da": "Slave 5",
+            "pl": "Slave 5"
           }
         },
         "master_button.7": {
@@ -308,7 +368,11 @@
             "de": "Gesteuert 6",
             "fr": "Contrôlé 6",
             "es": "Controlado 6",
-            "it": "Controllato 6"
+            "it": "Controllato 6",
+            "sv": "Slav 6",
+            "no": "Slave 6",
+            "da": "Slave 6",
+            "pl": "Slave 6"
           }
         },
         "master_button.8": {
@@ -318,7 +382,11 @@
             "de": "Gesteuert 7",
             "fr": "Contrôlé 7",
             "es": "Controlado 7",
-            "it": "Controllato 7"
+            "it": "Controllato 7",
+            "sv": "Slav 7",
+            "no": "Slave 7",
+            "da": "Slave 7",
+            "pl": "Slave 7"
           }
         },
         "master_button.9": {
@@ -328,7 +396,11 @@
             "de": "Gesteuert 8",
             "fr": "Contrôlé 8",
             "es": "Controlado 8",
-            "it": "Controllato 8"
+            "it": "Controllato 8",
+            "sv": "Slav 8",
+            "no": "Slave 8",
+            "da": "Slave 8",
+            "pl": "Slave 8"
           }
         },
         "master_button.10": {
@@ -338,7 +410,11 @@
             "de": "Gesteuert 9",
             "fr": "Contrôlé 9",
             "es": "Controlado 9",
-            "it": "Controllato 9"
+            "it": "Controllato 9",
+            "sv": "Slav 9",
+            "no": "Slave 9",
+            "da": "Slave 9",
+            "pl": "Slave 9"
           }
         }
       },
@@ -477,7 +553,11 @@
             "de": "Gesteuerte Schalter",
             "fr": "Interrupteurs contrôlés",
             "es": "Interruptores controlados",
-            "it": "Interruttori controllati"
+            "it": "Interruttori controllati",
+            "sv": "Styrda brytare",
+            "no": "Styrte brytere",
+            "da": "Styrede afbrydere",
+            "pl": "Sterowane przełączniki"
           },
           "value": "None"
         },
@@ -490,7 +570,11 @@
             "de": "Echo-Unterdrückungsfenster (ms)",
             "fr": "Fenêtre de suppression d'écho (ms)",
             "es": "Ventana de supresión de eco (ms)",
-            "it": "Finestra di soppressione eco (ms)"
+            "it": "Finestra di soppressione eco (ms)",
+            "sv": "Fönster för ekoundertryckning (ms)",
+            "no": "Vindu for ekkoundertrykkelse (ms)",
+            "da": "Vindue for ekkoundertrykkelse (ms)",
+            "pl": "Okno tłumienia echa (ms)"
           },
           "hint": {
             "en": "Ignore echoes after sending a command.",
@@ -498,7 +582,11 @@
             "de": "Echos nach dem Senden eines Befehls ignorieren.",
             "fr": "Ignorer les échos après l'envoi d'une commande.",
             "es": "Ignorar los ecos después de enviar un comando.",
-            "it": "Ignora gli echi dopo l'invio di un comando."
+            "it": "Ignora gli echi dopo l'invio di un comando.",
+            "sv": "Ignorera ekon efter att ett kommando har skickats.",
+            "no": "Ignorer ekko etter at en kommando er sendt.",
+            "da": "Ignorer ekko, efter at en kommando er sendt.",
+            "pl": "Ignoruj echo po wysłaniu polecenia."
           },
           "value": 2000,
           "attr": {
@@ -544,7 +632,11 @@
         "de": "Verknüpfte Schaltergruppe",
         "fr": "Groupe d'interrupteurs liés",
         "es": "Grupo de interruptores vinculados",
-        "it": "Gruppo di interruttori collegati"
+        "it": "Gruppo di interruttori collegati",
+        "sv": "Länkad brytargrupp",
+        "no": "Koblet brytergruppe",
+        "da": "Forbundet afbrydergruppe",
+        "pl": "Grupa połączonych przełączników"
       },
       "images": {
         "small": "/drivers/switch-sync/assets/images/small.png",
@@ -563,7 +655,11 @@
             "de": "Verbindungsstatus",
             "fr": "État de la liaison",
             "es": "Estado del enlace",
-            "it": "Stato del collegamento"
+            "it": "Stato del collegamento",
+            "sv": "Länkstatus",
+            "no": "Koblingsstatus",
+            "da": "Forbindelsesstatus",
+            "pl": "Stan powiązania"
           }
         }
       },
@@ -648,7 +744,11 @@
             "de": "Verknüpfte Geräte",
             "fr": "Appareils liés",
             "es": "Dispositivos vinculados",
-            "it": "Dispositivi collegati"
+            "it": "Dispositivi collegati",
+            "sv": "Länkade enheter",
+            "no": "Koblede enheter",
+            "da": "Forbundne enheder",
+            "pl": "Połączone urządzenia"
           },
           "value": "None"
         },
@@ -661,7 +761,11 @@
             "de": "Echo-Unterdrückungsfenster (ms)",
             "fr": "Fenêtre de suppression d'écho (ms)",
             "es": "Ventana de supresión de eco (ms)",
-            "it": "Finestra di soppressione eco (ms)"
+            "it": "Finestra di soppressione eco (ms)",
+            "sv": "Fönster för ekoundertryckning (ms)",
+            "no": "Vindu for ekkoundertrykkelse (ms)",
+            "da": "Vindue for ekkoundertrykkelse (ms)",
+            "pl": "Okno tłumienia echa (ms)"
           },
           "hint": {
             "en": "How long to ignore echoes after setting a device. Prevents feedback loops.",
@@ -669,7 +773,11 @@
             "de": "Wie lange Echos nach dem Setzen eines Geräts ignoriert werden. Verhindert Rückkopplungsschleifen.",
             "fr": "Durée pendant laquelle ignorer les échos après avoir défini un appareil. Évite les boucles de rétroaction.",
             "es": "Cuánto tiempo ignorar los ecos tras configurar un dispositivo. Evita los bucles de retroalimentación.",
-            "it": "Per quanto tempo ignorare gli echi dopo aver impostato un dispositivo. Previene i loop di feedback."
+            "it": "Per quanto tempo ignorare gli echi dopo aver impostato un dispositivo. Previene i loop di feedback.",
+            "sv": "Hur länge ekon ignoreras efter att en enhet har ställts in. Förhindrar återkopplingsslingor.",
+            "no": "Hvor lenge ekko ignoreres etter at en enhet er satt. Hindrer tilbakekoblingssløyfer.",
+            "da": "Hvor længe ekko ignoreres, efter at en enhed er indstillet. Forhindrer feedbacksløjfer.",
+            "pl": "Jak długo ignorować echo po ustawieniu urządzenia. Zapobiega pętlom sprzężenia zwrotnego."
           },
           "value": 2000,
           "attr": {
@@ -687,7 +795,11 @@
             "de": "Benachrichtigung bei Desynchronisation",
             "fr": "Notifier en cas de désynchronisation",
             "es": "Notificar en caso de desincronización",
-            "it": "Notifica in caso di desincronizzazione"
+            "it": "Notifica in caso di desincronizzazione",
+            "sv": "Avisera vid osynkronisering",
+            "no": "Varsle ved usynkronisering",
+            "da": "Giv besked ved manglende synkronisering",
+            "pl": "Powiadamiaj o desynchronizacji"
           },
           "hint": {
             "en": "Send a notification when a device fails to reach the expected state.",
@@ -695,7 +807,11 @@
             "de": "Sende eine Benachrichtigung, wenn ein Gerät den erwarteten Zustand nicht erreicht.",
             "fr": "Envoyer une notification lorsqu'un appareil n'atteint pas l'état attendu.",
             "es": "Enviar una notificación cuando un dispositivo no alcanza el estado esperado.",
-            "it": "Invia una notifica quando un dispositivo non raggiunge lo stato atteso."
+            "it": "Invia una notifica quando un dispositivo non raggiunge lo stato atteso.",
+            "sv": "Skicka en avisering när en enhet inte når förväntat läge.",
+            "no": "Send et varsel når en enhet ikke når forventet tilstand.",
+            "da": "Send en besked, når en enhed ikke når den forventede tilstand.",
+            "pl": "Wyślij powiadomienie, gdy urządzenie nie osiągnie oczekiwanego stanu."
           },
           "value": true
         }

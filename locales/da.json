@@ -1,0 +1,102 @@
+{
+  "wizard": {
+    "group_name": "Gruppenavn",
+    "devices_to_sync": "Enheder der skal synkroniseres",
+    "hint_min2": "Vælg mindst 2 enheder med TÆND/SLUK-funktion.",
+    "search_placeholder": "Søg efter navn...",
+    "all_zones": "Alle zoner",
+    "loading": "Indlæser enheder...",
+    "no_match": "Ingen enheder matcher filteret.",
+    "err_min2": "Vælg mindst 2 enheder.",
+    "device": "enhed",
+    "devices": "enheder",
+    "selected": "valgt",
+    "primary_label": "Primær",
+    "primary_short": "Pri",
+    "primary_hint": "Valgfrit. Vælg den enhed, der er forbundet direkte til lampen eller stikkontakten. Den styres først.",
+    "primary_selected": "Primær valgt",
+    "no_primary": "Ingen primær valgt",
+    "err_max10": "Vælg højst 10 enheder."
+  },
+  "pair": {
+    "title": "Opret afbrydergruppe",
+    "name_placeholder": "f.eks. Trappe",
+    "btn_create": "Opret gruppe",
+    "err_name": "Indtast et gruppenavn.",
+    "err_create": "Fejl ved oprettelse af gruppen.",
+    "err_load": "Fejl ved indlæsning af enheder.",
+    "err_device_conflict": "En eller flere enheder bruges allerede af: \"{names}\". Brug Reparer på den gruppe for at ændre den, eller slet den først."
+  },
+  "repair": {
+    "title": "Rediger afbrydergruppe",
+    "btn_save": "Gem ændringer",
+    "err_save": "Fejl ved lagring af gruppen.",
+    "err_load": "Fejl ved indlæsning af konfigurationen.",
+    "err_min2": "Vælg mindst 2 enheder.",
+    "selected_label": "Valgt nu",
+    "not_found": "findes ikke længere",
+    "err_primary_not_selected": "Den primære enhed skal være en af de valgte enheder."
+  },
+  "error": {
+    "missing_devices": "forbundet/forbundne enhed(er) findes ikke længere. Reparer denne gruppe.",
+    "not_allowed_devices": "forbundet/forbundne enhed(er) er ikke tilladt. Vælg dem i appens tilladelser i Homey.",
+    "min_devices": "Gruppen kræver mindst 2 enheder. Reparer denne gruppe."
+  },
+  "settings": {
+    "log_title": "Log over manglende synkronisering",
+    "copy": "Kopier til udklipsholder",
+    "clear": "Ryd log",
+    "loading": "Indlæser...",
+    "empty": "Ingen manglende synkroniseringer registreret.",
+    "show_status_label": "Vis underenhedernes status på Linked Switch-kort:",
+    "show_master_status_label": "Vis underenhedernes status på Switch Master-kort:"
+  },
+  "sync": {
+    "virtual_switch": "Virtuel afbryder",
+    "health_check": "Sundhedstjek",
+    "notification_excerpt": "Linked Switches \"{group}\": {devices}",
+    "on": "Tændt",
+    "off": "Slukket",
+    "none": "Ingen",
+    "master_command": "Master-kommando",
+    "slave_command": "Slave-kommando",
+    "master_title": "Master: {name}",
+    "master_switch": "Master-afbryder",
+    "master_label": "Master",
+    "slaves_label": "Slaver",
+    "device_removed_degraded": "Enhed fjernet — gruppen er begrænset ({remaining} enheder tilbage, fungerer stadig)",
+    "device_removed_condemned": "Enhed fjernet — gruppen virker ikke ({remaining} enhed(er) tilbage, skal repareres)",
+    "slave_removed_degraded": "Slave fjernet — gruppen er begrænset ({remaining} slave(r) tilbage, fungerer stadig)",
+    "slave_removed_condemned": "Slave fjernet — gruppen virker ikke ({remaining} slave(r) tilbage, skal repareres)",
+    "resubscribe_attempted": "Automatisk genforbindelse forsøgt",
+    "master_missing": "Master-enhed mangler — gruppen skal repareres",
+    "notification_device": "{name} (er {actual}, forventet {expected})"
+  },
+  "master_wizard": {
+    "err_min2": "Vælg mindst 2 afbrydere.",
+    "err_max9": "Vælg højst 9 afbrydere.",
+    "err_device_conflict": "En eller flere enheder bruges allerede af: \"{names}\". Brug Reparer på den gruppe for at ændre den, eller slet den først.",
+    "virtual_name": "Navn på virtuel enhed",
+    "master_device": "Primær afbryder",
+    "master_hint": "Valgfrit. Vælg den fysiske afbryder, der er forbundet direkte til lampen eller stikkontakten, så den styres først. Lad feltet være tomt, hvis alle afbrydere er indirekte (f.eks. Hue-lamper, der styres via vægafbrydere).",
+    "slave_devices": "Styrede afbrydere",
+    "slave_hint": "Vælg 2 til 9 afbrydere, der skal styres.",
+    "master": "Primær",
+    "slave": "Styret",
+    "master_short": "Pri",
+    "slave_short": "Ctl",
+    "master_selected": "Primær afbryder valgt",
+    "no_master": "Ingen primær afbryder valgt",
+    "err_master_required": "Vælg én primær afbryder."
+  },
+  "master_pair": {
+    "title": "Opret Switch Master",
+    "name_placeholder": "f.eks. Suite-scene",
+    "btn_create": "Opret Switch Master",
+    "err_name": "Indtast et enhedsnavn.",
+    "err_create": "Fejl ved oprettelse af Switch Master."
+  },
+  "master_repair": {
+    "title": "Rediger Switch Master"
+  }
+}

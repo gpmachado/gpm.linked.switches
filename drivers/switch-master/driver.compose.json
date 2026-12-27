@@ -5,7 +5,11 @@
     "de": "Switch Master",
     "fr": "Switch Master",
     "es": "Switch Master",
-    "it": "Switch Master"
+    "it": "Switch Master",
+    "sv": "Switch Master",
+    "no": "Switch Master",
+    "da": "Switch Master",
+    "pl": "Switch Master"
   },
   "images": {
     "small": "/drivers/switch-master/assets/images/small.png",
@@ -34,7 +38,11 @@
         "de": "Primärschalter",
         "fr": "Interrupteur principal",
         "es": "Interruptor principal",
-        "it": "Interruttore principale"
+        "it": "Interruttore principale",
+        "sv": "Master-brytare",
+        "no": "Master-bryter",
+        "da": "Master-afbryder",
+        "pl": "Przełącznik master"
       },
       "icon": "/drivers/switch-master/assets/icon.svg"
     },
@@ -45,7 +53,11 @@
         "de": "Primär",
         "fr": "Principal",
         "es": "Principal",
-        "it": "Principale"
+        "it": "Principale",
+        "sv": "Master",
+        "no": "Master",
+        "da": "Master",
+        "pl": "Master"
       },
       "icon": "/drivers/switch-master/assets/icon-masterswitch.svg"
     },
@@ -56,7 +68,11 @@
         "de": "Gesteuert 1",
         "fr": "Contrôlé 1",
         "es": "Controlado 1",
-        "it": "Controllato 1"
+        "it": "Controllato 1",
+        "sv": "Slav 1",
+        "no": "Slave 1",
+        "da": "Slave 1",
+        "pl": "Slave 1"
       }
     },
     "master_button.3": {
@@ -66,7 +82,11 @@
         "de": "Gesteuert 2",
         "fr": "Contrôlé 2",
         "es": "Controlado 2",
-        "it": "Controllato 2"
+        "it": "Controllato 2",
+        "sv": "Slav 2",
+        "no": "Slave 2",
+        "da": "Slave 2",
+        "pl": "Slave 2"
       }
     },
     "master_button.4": {
@@ -76,7 +96,11 @@
         "de": "Gesteuert 3",
         "fr": "Contrôlé 3",
         "es": "Controlado 3",
-        "it": "Controllato 3"
+        "it": "Controllato 3",
+        "sv": "Slav 3",
+        "no": "Slave 3",
+        "da": "Slave 3",
+        "pl": "Slave 3"
       }
     },
     "master_button.5": {
@@ -86,7 +110,11 @@
         "de": "Gesteuert 4",
         "fr": "Contrôlé 4",
         "es": "Controlado 4",
-        "it": "Controllato 4"
+        "it": "Controllato 4",
+        "sv": "Slav 4",
+        "no": "Slave 4",
+        "da": "Slave 4",
+        "pl": "Slave 4"
       }
     },
     "master_button.6": {
@@ -96,7 +124,11 @@
         "de": "Gesteuert 5",
         "fr": "Contrôlé 5",
         "es": "Controlado 5",
-        "it": "Controllato 5"
+        "it": "Controllato 5",
+        "sv": "Slav 5",
+        "no": "Slave 5",
+        "da": "Slave 5",
+        "pl": "Slave 5"
       }
     },
     "master_button.7": {
@@ -106,7 +138,11 @@
         "de": "Gesteuert 6",
         "fr": "Contrôlé 6",
         "es": "Controlado 6",
-        "it": "Controllato 6"
+        "it": "Controllato 6",
+        "sv": "Slav 6",
+        "no": "Slave 6",
+        "da": "Slave 6",
+        "pl": "Slave 6"
       }
     },
     "master_button.8": {
@@ -116,7 +152,11 @@
         "de": "Gesteuert 7",
         "fr": "Contrôlé 7",
         "es": "Controlado 7",
-        "it": "Controllato 7"
+        "it": "Controllato 7",
+        "sv": "Slav 7",
+        "no": "Slave 7",
+        "da": "Slave 7",
+        "pl": "Slave 7"
       }
     },
     "master_button.9": {
@@ -126,7 +166,11 @@
         "de": "Gesteuert 8",
         "fr": "Contrôlé 8",
         "es": "Controlado 8",
-        "it": "Controllato 8"
+        "it": "Controllato 8",
+        "sv": "Slav 8",
+        "no": "Slave 8",
+        "da": "Slave 8",
+        "pl": "Slave 8"
       }
     },
     "master_button.10": {
@@ -136,7 +180,11 @@
         "de": "Gesteuert 9",
         "fr": "Contrôlé 9",
         "es": "Controlado 9",
-        "it": "Controllato 9"
+        "it": "Controllato 9",
+        "sv": "Slav 9",
+        "no": "Slave 9",
+        "da": "Slave 9",
+        "pl": "Slave 9"
       }
     }
   },
@@ -175,7 +223,11 @@
         "de": "Gesteuerte Schalter",
         "fr": "Interrupteurs contrôlés",
         "es": "Interruptores controlados",
-        "it": "Interruttori controllati"
+        "it": "Interruttori controllati",
+        "sv": "Styrda brytare",
+        "no": "Styrte brytere",
+        "da": "Styrede afbrydere",
+        "pl": "Sterowane przełączniki"
       },
       "value": "None"
     },
@@ -188,7 +240,11 @@
         "de": "Echo-Unterdrückungsfenster (ms)",
         "fr": "Fenêtre de suppression d'écho (ms)",
         "es": "Ventana de supresión de eco (ms)",
-        "it": "Finestra di soppressione eco (ms)"
+        "it": "Finestra di soppressione eco (ms)",
+        "sv": "Fönster för ekoundertryckning (ms)",
+        "no": "Vindu for ekkoundertrykkelse (ms)",
+        "da": "Vindue for ekkoundertrykkelse (ms)",
+        "pl": "Okno tłumienia echa (ms)"
       },
       "hint": {
         "en": "Ignore echoes after sending a command.",
@@ -196,7 +252,11 @@
         "de": "Echos nach dem Senden eines Befehls ignorieren.",
         "fr": "Ignorer les échos après l'envoi d'une commande.",
         "es": "Ignorar los ecos después de enviar un comando.",
-        "it": "Ignora gli echi dopo l'invio di un comando."
+        "it": "Ignora gli echi dopo l'invio di un comando.",
+        "sv": "Ignorera ekon efter att ett kommando har skickats.",
+        "no": "Ignorer ekko etter at en kommando er sendt.",
+        "da": "Ignorer ekko, efter at en kommando er sendt.",
+        "pl": "Ignoruj echo po wysłaniu polecenia."
       },
       "value": 2000,
       "attr": { "min": 500, "max": 10000, "step": 100 }

@@ -6,7 +6,11 @@
     "de": "Ein Gerät konnte nicht synchronisiert werden",
     "fr": "Un appareil n'a pas pu se synchroniser",
     "es": "Un dispositivo no pudo sincronizarse",
-    "it": "Un dispositivo non è riuscito a sincronizzarsi"
+    "it": "Un dispositivo non è riuscito a sincronizzarsi",
+    "sv": "En enhet kunde inte synkroniseras",
+    "no": "En enhet kunne ikke synkroniseres",
+    "da": "En enhed kunne ikke synkroniseres",
+    "pl": "Nie udało się zsynchronizować urządzenia"
   },
   "args": [
     { "type": "device", "name": "device", "filter": "driver_id=switch-sync" }
@@ -15,19 +19,19 @@
     {
       "name": "device_name",
       "type": "string",
-      "title": { "en": "Device", "nl": "Apparaat", "de": "Gerät", "fr": "Appareil", "es": "Dispositivo", "it": "Dispositivo" },
+      "title": { "en": "Device", "nl": "Apparaat", "de": "Gerät", "fr": "Appareil", "es": "Dispositivo", "it": "Dispositivo", "sv": "Enhet", "no": "Enhet", "da": "Enhed", "pl": "Urządzenie" },
       "example": "Kitchen Light"
     },
     {
       "name": "expected_state",
       "type": "string",
-      "title": { "en": "Expected", "nl": "Verwacht", "de": "Erwartet", "fr": "Attendu", "es": "Esperado", "it": "Atteso" },
+      "title": { "en": "Expected", "nl": "Verwacht", "de": "Erwartet", "fr": "Attendu", "es": "Esperado", "it": "Atteso", "sv": "Förväntat", "no": "Forventet", "da": "Forventet", "pl": "Oczekiwany" },
       "example": "ON"
     },
     {
       "name": "actual_state",
       "type": "string",
-      "title": { "en": "Actual", "nl": "Werkelijk", "de": "Tatsächlich", "fr": "Réel", "es": "Real", "it": "Reale" },
+      "title": { "en": "Actual", "nl": "Werkelijk", "de": "Tatsächlich", "fr": "Réel", "es": "Real", "it": "Reale", "sv": "Faktiskt", "no": "Faktisk", "da": "Faktisk", "pl": "Rzeczywisty" },
       "example": "OFF"
     }
   ]

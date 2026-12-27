@@ -1,0 +1,102 @@
+{
+  "wizard": {
+    "group_name": "Gruppnamn",
+    "devices_to_sync": "Enheter att synkronisera",
+    "hint_min2": "Välj minst 2 enheter med PÅ/AV-funktion.",
+    "search_placeholder": "Sök efter namn...",
+    "all_zones": "Alla zoner",
+    "loading": "Laddar enheter...",
+    "no_match": "Inga enheter matchar filtret.",
+    "err_min2": "Välj minst 2 enheter.",
+    "device": "enhet",
+    "devices": "enheter",
+    "selected": "valda",
+    "primary_label": "Primär",
+    "primary_short": "Pri",
+    "primary_hint": "Valfritt. Välj enheten som är direkt ansluten till lampan eller uttaget. Den styrs först.",
+    "primary_selected": "Primär vald",
+    "no_primary": "Ingen primär vald",
+    "err_max10": "Välj högst 10 enheter."
+  },
+  "pair": {
+    "title": "Skapa brytargrupp",
+    "name_placeholder": "t.ex. Trappa",
+    "btn_create": "Skapa grupp",
+    "err_name": "Ange ett gruppnamn.",
+    "err_create": "Fel när gruppen skapades.",
+    "err_load": "Fel när enheterna laddades.",
+    "err_device_conflict": "En eller flera enheter används redan av: \"{names}\". Använd Reparera på den gruppen för att ändra den, eller ta bort den först."
+  },
+  "repair": {
+    "title": "Redigera brytargrupp",
+    "btn_save": "Spara ändringar",
+    "err_save": "Fel när gruppen sparades.",
+    "err_load": "Fel när konfigurationen laddades.",
+    "err_min2": "Välj minst 2 enheter.",
+    "selected_label": "Valda just nu",
+    "not_found": "hittas inte längre",
+    "err_primary_not_selected": "Den primära enheten måste vara en av de valda enheterna."
+  },
+  "error": {
+    "missing_devices": "länkad(e) enhet(er) hittas inte längre. Reparera den här gruppen.",
+    "not_allowed_devices": "länkad(e) enhet(er) är inte tillåtna. Välj dem i appens behörigheter i Homey.",
+    "min_devices": "Gruppen behöver minst 2 enheter. Reparera den här gruppen."
+  },
+  "settings": {
+    "log_title": "Logg över osynkronisering",
+    "copy": "Kopiera till urklipp",
+    "clear": "Rensa logg",
+    "loading": "Laddar...",
+    "empty": "Inga osynkroniseringar registrerade.",
+    "show_status_label": "Visa underenheternas status på Linked Switch-kort:",
+    "show_master_status_label": "Visa underenheternas status på Switch Master-kort:"
+  },
+  "sync": {
+    "virtual_switch": "Virtuell brytare",
+    "health_check": "Hälsokontroll",
+    "notification_excerpt": "Linked Switches \"{group}\": {devices}",
+    "on": "På",
+    "off": "Av",
+    "none": "Ingen",
+    "master_command": "Master-kommando",
+    "slave_command": "Slav-kommando",
+    "master_title": "Master: {name}",
+    "master_switch": "Master-brytare",
+    "master_label": "Master",
+    "slaves_label": "Slavar",
+    "device_removed_degraded": "Enhet borttagen — gruppen är begränsad ({remaining} enheter kvar, fungerar fortfarande)",
+    "device_removed_condemned": "Enhet borttagen — gruppen fungerar inte ({remaining} enhet(er) kvar, behöver repareras)",
+    "slave_removed_degraded": "Slav borttagen — gruppen är begränsad ({remaining} slav(ar) kvar, fungerar fortfarande)",
+    "slave_removed_condemned": "Slav borttagen — gruppen fungerar inte ({remaining} slav(ar) kvar, behöver repareras)",
+    "resubscribe_attempted": "Automatisk återanslutning försökt",
+    "master_missing": "Master-enhet saknas — gruppen behöver repareras",
+    "notification_device": "{name} (är {actual}, förväntat {expected})"
+  },
+  "master_wizard": {
+    "err_min2": "Välj minst 2 brytare.",
+    "err_max9": "Välj högst 9 brytare.",
+    "err_device_conflict": "En eller flera enheter används redan av: \"{names}\". Använd Reparera på den gruppen för att ändra den, eller ta bort den först.",
+    "virtual_name": "Namn på virtuell enhet",
+    "master_device": "Primär brytare",
+    "master_hint": "Valfritt. Välj den fysiska brytaren som är direkt ansluten till lampan eller uttaget, så styrs den först. Lämna tomt om alla brytare är indirekta (t.ex. Hue-lampor som styrs via väggbrytare).",
+    "slave_devices": "Styrda brytare",
+    "slave_hint": "Välj 2 till 9 brytare att styra.",
+    "master": "Primär",
+    "slave": "Styrd",
+    "master_short": "Pri",
+    "slave_short": "Ctl",
+    "master_selected": "Primär brytare vald",
+    "no_master": "Ingen primär brytare vald",
+    "err_master_required": "Välj en primär brytare."
+  },
+  "master_pair": {
+    "title": "Skapa Switch Master",
+    "name_placeholder": "t.ex. Svit-scen",
+    "btn_create": "Skapa Switch Master",
+    "err_name": "Ange ett enhetsnamn.",
+    "err_create": "Fel när Switch Master skapades."
+  },
+  "master_repair": {
+    "title": "Redigera Switch Master"
+  }
+}

@@ -17,7 +17,11 @@
     "de": "Verknüpfe und synchronisiere Ein/Aus-Schalter in Gruppen",
     "fr": "Liez et synchronisez des interrupteurs ON/OFF en groupes",
     "es": "Vincula y sincroniza interruptores ON/OFF en grupos",
-    "it": "Collega e sincronizza interruttori ON/OFF in gruppi"
+    "it": "Collega e sincronizza interruttori ON/OFF in gruppi",
+    "sv": "Länka och synkronisera PÅ/AV-brytare i grupper",
+    "no": "Koble og synkroniser PÅ/AV-brytere i grupper",
+    "da": "Forbind og synkroniser TÆND/SLUK-afbrydere i grupper",
+    "pl": "Łącz i synchronizuj przełączniki WŁ./WYŁ. w grupy"
   },
   "category": [
     "tools"

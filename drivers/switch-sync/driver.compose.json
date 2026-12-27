@@ -5,7 +5,11 @@
     "de": "Verknüpfte Schaltergruppe",
     "fr": "Groupe d'interrupteurs liés",
     "es": "Grupo de interruptores vinculados",
-    "it": "Gruppo di interruttori collegati"
+    "it": "Gruppo di interruttori collegati",
+    "sv": "Länkad brytargrupp",
+    "no": "Koblet brytergruppe",
+    "da": "Forbundet afbrydergruppe",
+    "pl": "Grupa połączonych przełączników"
   },
   "images": {
     "small": "/drivers/switch-sync/assets/images/small.png",
@@ -24,7 +28,11 @@
         "de": "Verbindungsstatus",
         "fr": "État de la liaison",
         "es": "Estado del enlace",
-        "it": "Stato del collegamento"
+        "it": "Stato del collegamento",
+        "sv": "Länkstatus",
+        "no": "Koblingsstatus",
+        "da": "Forbindelsesstatus",
+        "pl": "Stan powiązania"
       }
     }
   },
@@ -54,7 +62,11 @@
         "de": "Verknüpfte Geräte",
         "fr": "Appareils liés",
         "es": "Dispositivos vinculados",
-        "it": "Dispositivi collegati"
+        "it": "Dispositivi collegati",
+        "sv": "Länkade enheter",
+        "no": "Koblede enheter",
+        "da": "Forbundne enheder",
+        "pl": "Połączone urządzenia"
       },
       "value": "None"
     },
@@ -67,7 +79,11 @@
         "de": "Echo-Unterdrückungsfenster (ms)",
         "fr": "Fenêtre de suppression d'écho (ms)",
         "es": "Ventana de supresión de eco (ms)",
-        "it": "Finestra di soppressione eco (ms)"
+        "it": "Finestra di soppressione eco (ms)",
+        "sv": "Fönster för ekoundertryckning (ms)",
+        "no": "Vindu for ekkoundertrykkelse (ms)",
+        "da": "Vindue for ekkoundertrykkelse (ms)",
+        "pl": "Okno tłumienia echa (ms)"
       },
       "hint": {
         "en": "How long to ignore echoes after setting a device. Prevents feedback loops.",
@@ -75,7 +91,11 @@
         "de": "Wie lange Echos nach dem Setzen eines Geräts ignoriert werden. Verhindert Rückkopplungsschleifen.",
         "fr": "Durée pendant laquelle ignorer les échos après avoir défini un appareil. Évite les boucles de rétroaction.",
         "es": "Cuánto tiempo ignorar los ecos tras configurar un dispositivo. Evita los bucles de retroalimentación.",
-        "it": "Per quanto tempo ignorare gli echi dopo aver impostato un dispositivo. Previene i loop di feedback."
+        "it": "Per quanto tempo ignorare gli echi dopo aver impostato un dispositivo. Previene i loop di feedback.",
+        "sv": "Hur länge ekon ignoreras efter att en enhet har ställts in. Förhindrar återkopplingsslingor.",
+        "no": "Hvor lenge ekko ignoreres etter at en enhet er satt. Hindrer tilbakekoblingssløyfer.",
+        "da": "Hvor længe ekko ignoreres, efter at en enhed er indstillet. Forhindrer feedbacksløjfer.",
+        "pl": "Jak długo ignorować echo po ustawieniu urządzenia. Zapobiega pętlom sprzężenia zwrotnego."
       },
       "value": 2000,
       "attr": { "min": 500, "max": 10000, "step": 100 }
@@ -89,7 +109,11 @@
         "de": "Benachrichtigung bei Desynchronisation",
         "fr": "Notifier en cas de désynchronisation",
         "es": "Notificar en caso de desincronización",
-        "it": "Notifica in caso di desincronizzazione"
+        "it": "Notifica in caso di desincronizzazione",
+        "sv": "Avisera vid osynkronisering",
+        "no": "Varsle ved usynkronisering",
+        "da": "Giv besked ved manglende synkronisering",
+        "pl": "Powiadamiaj o desynchronizacji"
       },
       "hint": {
         "en": "Send a notification when a device fails to reach the expected state.",
@@ -97,7 +121,11 @@
         "de": "Sende eine Benachrichtigung, wenn ein Gerät den erwarteten Zustand nicht erreicht.",
         "fr": "Envoyer une notification lorsqu'un appareil n'atteint pas l'état attendu.",
         "es": "Enviar una notificación cuando un dispositivo no alcanza el estado esperado.",
-        "it": "Invia una notifica quando un dispositivo non raggiunge lo stato atteso."
+        "it": "Invia una notifica quando un dispositivo non raggiunge lo stato atteso.",
+        "sv": "Skicka en avisering när en enhet inte når förväntat läge.",
+        "no": "Send et varsel når en enhet ikke når forventet tilstand.",
+        "da": "Send en besked, når en enhed ikke når den forventede tilstand.",
+        "pl": "Wyślij powiadomienie, gdy urządzenie nie osiągnie oczekiwanego stanu."
       },
       "value": true
     }

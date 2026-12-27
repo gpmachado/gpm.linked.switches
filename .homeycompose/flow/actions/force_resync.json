@@ -6,7 +6,11 @@
     "de": "Neusynchronisierung erzwingen",
     "fr": "Forcer la resynchronisation",
     "es": "Forzar resincronización",
-    "it": "Forza risincronizzazione"
+    "it": "Forza risincronizzazione",
+    "sv": "Tvinga omsynkronisering",
+    "no": "Tving ny synkronisering",
+    "da": "Gennemtving ny synkronisering",
+    "pl": "Wymuś ponowną synchronizację"
   },
   "args": [
     { "type": "device", "name": "device", "filter": "driver_id=switch-sync" }

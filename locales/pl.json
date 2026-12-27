@@ -1,0 +1,102 @@
+{
+  "wizard": {
+    "group_name": "Nazwa grupy",
+    "devices_to_sync": "Urządzenia do synchronizacji",
+    "hint_min2": "Wybierz co najmniej 2 urządzenia z funkcją WŁ./WYŁ.",
+    "search_placeholder": "Szukaj po nazwie...",
+    "all_zones": "Wszystkie strefy",
+    "loading": "Ładowanie urządzeń...",
+    "no_match": "Żadne urządzenie nie pasuje do filtra.",
+    "err_min2": "Wybierz co najmniej 2 urządzenia.",
+    "device": "urządzenie",
+    "devices": "urządzenia",
+    "selected": "wybrano",
+    "primary_label": "Główne",
+    "primary_short": "Pri",
+    "primary_hint": "Opcjonalnie. Wybierz urządzenie podłączone bezpośrednio do lampy lub gniazdka. Będzie sterowane jako pierwsze.",
+    "primary_selected": "Wybrano główne",
+    "no_primary": "Nie wybrano głównego",
+    "err_max10": "Wybierz nie więcej niż 10 urządzeń."
+  },
+  "pair": {
+    "title": "Utwórz grupę przełączników",
+    "name_placeholder": "np. Schody",
+    "btn_create": "Utwórz grupę",
+    "err_name": "Wpisz nazwę grupy.",
+    "err_create": "Błąd podczas tworzenia grupy.",
+    "err_load": "Błąd podczas ładowania urządzeń.",
+    "err_device_conflict": "Co najmniej jedno urządzenie jest już używane przez: \"{names}\". Użyj Napraw w tej grupie, aby ją edytować, lub najpierw ją usuń."
+  },
+  "repair": {
+    "title": "Edytuj grupę przełączników",
+    "btn_save": "Zapisz zmiany",
+    "err_save": "Błąd podczas zapisywania grupy.",
+    "err_load": "Błąd podczas ładowania konfiguracji.",
+    "err_min2": "Wybierz co najmniej 2 urządzenia.",
+    "selected_label": "Obecnie wybrane",
+    "not_found": "już nie istnieje",
+    "err_primary_not_selected": "Urządzenie główne musi być jednym z wybranych urządzeń."
+  },
+  "error": {
+    "missing_devices": "powiązanych urządzeń nie znaleziono. Napraw tę grupę.",
+    "not_allowed_devices": "powiązanych urządzeń nie ma uprawnień. Zaznacz je w uprawnieniach tej aplikacji w Homey.",
+    "min_devices": "Grupa wymaga co najmniej 2 urządzeń. Napraw tę grupę."
+  },
+  "settings": {
+    "log_title": "Dziennik desynchronizacji",
+    "copy": "Kopiuj do schowka",
+    "clear": "Wyczyść dziennik",
+    "loading": "Ładowanie...",
+    "empty": "Brak zarejestrowanych desynchronizacji.",
+    "show_status_label": "Pokaż stan urządzeń podrzędnych na kartach Linked Switch:",
+    "show_master_status_label": "Pokaż stan urządzeń podrzędnych na kartach Switch Master:"
+  },
+  "sync": {
+    "virtual_switch": "Przełącznik wirtualny",
+    "health_check": "Kontrola stanu",
+    "notification_excerpt": "Linked Switches \"{group}\": {devices}",
+    "on": "Wł.",
+    "off": "Wył.",
+    "none": "Brak",
+    "master_command": "Polecenie mastera",
+    "slave_command": "Polecenie slave'a",
+    "master_title": "Master: {name}",
+    "master_switch": "Przełącznik master",
+    "master_label": "Master",
+    "slaves_label": "Slave'y",
+    "device_removed_degraded": "Urządzenie usunięte — grupa ograniczona (pozostało urządzeń: {remaining}, nadal działa)",
+    "device_removed_condemned": "Urządzenie usunięte — grupa nie działa (pozostało urządzeń: {remaining}, wymaga naprawy)",
+    "slave_removed_degraded": "Slave usunięty — grupa ograniczona (pozostało slave'ów: {remaining}, nadal działa)",
+    "slave_removed_condemned": "Slave usunięty — grupa nie działa (pozostało slave'ów: {remaining}, wymaga naprawy)",
+    "resubscribe_attempted": "Podjęto próbę automatycznego ponownego połączenia",
+    "master_missing": "Brak urządzenia master — grupa wymaga naprawy",
+    "notification_device": "{name} (jest {actual}, oczekiwano {expected})"
+  },
+  "master_wizard": {
+    "err_min2": "Wybierz co najmniej 2 przełączniki.",
+    "err_max9": "Wybierz nie więcej niż 9 przełączników.",
+    "err_device_conflict": "Co najmniej jedno urządzenie jest już używane przez: \"{names}\". Użyj Napraw w tej grupie, aby ją edytować, lub najpierw ją usuń.",
+    "virtual_name": "Nazwa urządzenia wirtualnego",
+    "master_device": "Przełącznik główny",
+    "master_hint": "Opcjonalnie. Wybierz fizyczny przełącznik podłączony bezpośrednio do lampy lub gniazdka, aby był sterowany jako pierwszy. Zostaw puste, jeśli wszystkie przełączniki są pośrednie (np. lampy Hue sterowane włącznikami ściennymi).",
+    "slave_devices": "Sterowane przełączniki",
+    "slave_hint": "Wybierz od 2 do 9 przełączników do sterowania.",
+    "master": "Główny",
+    "slave": "Sterowany",
+    "master_short": "Pri",
+    "slave_short": "Ctl",
+    "master_selected": "Wybrano przełącznik główny",
+    "no_master": "Nie wybrano przełącznika głównego",
+    "err_master_required": "Wybierz jeden przełącznik główny."
+  },
+  "master_pair": {
+    "title": "Utwórz Switch Master",
+    "name_placeholder": "np. Scena apartament",
+    "btn_create": "Utwórz Switch Master",
+    "err_name": "Wpisz nazwę urządzenia.",
+    "err_create": "Błąd podczas tworzenia Switch Master."
+  },
+  "master_repair": {
+    "title": "Edytuj Switch Master"
+  }
+}

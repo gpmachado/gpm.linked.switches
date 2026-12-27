@@ -6,7 +6,11 @@
     "de": "Gruppe !{{ist|ist nicht}} vollständig synchronisiert",
     "fr": "Le groupe !{{est|n'est pas}} entièrement synchronisé",
     "es": "El grupo !{{está|no está}} totalmente sincronizado",
-    "it": "Il gruppo !{{è|non è}} completamente sincronizzato"
+    "it": "Il gruppo !{{è|non è}} completamente sincronizzato",
+    "sv": "Gruppen !{{är|är inte}} helt synkroniserad",
+    "no": "Gruppen !{{er|er ikke}} helt synkronisert",
+    "da": "Gruppen !{{er|er ikke}} fuldt synkroniseret",
+    "pl": "Grupa !{{jest|nie jest}} w pełni zsynchronizowana"
   },
   "args": [
     { "type": "device", "name": "device", "filter": "driver_id=switch-sync" }
