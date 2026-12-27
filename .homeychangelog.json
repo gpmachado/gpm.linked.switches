@@ -78,5 +78,17 @@
     "no": "La til svensk, norsk, dansk og polsk. Kortets melding om koblede enheter som mangler eller ikke er tillatt, er nå riktig på alle språk.",
     "da": "Tilføjede svensk, norsk, dansk og polsk. Kortets besked om forbundne enheder, der mangler eller ikke er tilladt, er nu korrekt på alle sprog.",
     "pl": "Dodano język szwedzki, norweski, duński i polski. Komunikat na karcie o brakujących lub niedozwolonych powiązanych urządzeniach jest teraz poprawny w każdym języku."
+  },
+  "1.1.13": {
+    "en": "New icons for the app, Linked Switch, Switch Master and the switches on their cards. They are simpler and easier to read at small sizes.",
+    "nl": "Nieuwe pictogrammen voor de app, Linked Switch, Switch Master en de schakelaars op de kaarten. Ze zijn eenvoudiger en beter leesbaar op klein formaat.",
+    "de": "Neue Symbole für die App, Linked Switch, Switch Master und die Schalter auf den Karten. Sie sind einfacher und auch in kleiner Größe gut erkennbar.",
+    "fr": "Nouvelles icônes pour l'app, Linked Switch, Switch Master et les interrupteurs sur les cartes. Elles sont plus simples et plus lisibles en petite taille.",
+    "es": "Nuevos iconos para la app, Linked Switch, Switch Master y los interruptores de las tarjetas. Son más sencillos y se ven mejor en tamaño pequeño.",
+    "it": "Nuove icone per l'app, Linked Switch, Switch Master e gli interruttori sulle schede. Sono più semplici e più leggibili in piccolo.",
+    "sv": "Nya ikoner för appen, Linked Switch, Switch Master och brytarna på korten. De är enklare och tydligare i liten storlek.",
+    "no": "Nye ikoner for appen, Linked Switch, Switch Master og bryterne på kortene. De er enklere og tydeligere i liten størrelse.",
+    "da": "Nye ikoner til appen, Linked Switch, Switch Master og afbryderne på kortene. De er enklere og tydeligere i lille størrelse.",
+    "pl": "Nowe ikony aplikacji, Linked Switch, Switch Master i przełączników na kartach. Są prostsze i czytelniejsze w małym rozmiarze."
   }
 }
