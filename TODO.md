@@ -64,6 +64,16 @@ Before implementing:
 - choose a dedicated icon
 - decide whether the behavior should always be bidirectional or if it needs a master
 
+### Remove obsolete capability definitions
+
+`linked_button` (Linked Switch per-device buttons, removed in 1.1.7), `linked_switch` (old Linked Switch status line) and `master_switch` (old Switch Master control) are no longer added to any device. Their definitions stay in `.homeycompose/capabilities/` only so the cleanup in `_syncSubCapabilities` (both drivers) can still remove them from groups created by older versions.
+
+Remove them once every install has run 1.1.7 or later for a while:
+
+- delete `linked_button.json`, `linked_switch.json` and `master_switch.json` from `.homeycompose/capabilities/`
+- drop their `startsWith(...)` checks in `drivers/switch-sync/device.js` and `drivers/switch-master/device.js`
+- run `homey app validate --level publish`
+
 ---
 
 ## ❌ Discarded
