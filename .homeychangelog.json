@@ -66,5 +66,17 @@
     "fr": "L'app ne demande désormais que les autorisations qu'elle utilise : lire et contrôler les appareils, et lire les zones. Homey l'applique à partir de la version 13.7.1. Un appareil lié que vous n'avez pas autorisé reste maintenant dans son groupe, et la carte vous invite à l'autoriser, au lieu d'être retiré du groupe.",
     "it": "L'app ora chiede solo le autorizzazioni che usa: leggere e controllare i dispositivi e leggere le zone. Homey lo applica dalla versione 13.7.1. Un dispositivo collegato che non hai autorizzato ora resta nel suo gruppo e la scheda ti avvisa di autorizzarlo, invece di essere rimosso dal gruppo.",
     "nl": "De app vraagt nu alleen de machtigingen die hij gebruikt: apparaten lezen en bedienen, en zones lezen. Homey past dit toe vanaf versie 13.7.1. Een gekoppeld apparaat dat je niet voor de app hebt toegestaan, blijft nu in de groep en de kaart vraagt je het toe te staan, in plaats van dat het uit de groep wordt verwijderd."
+  },
+  "1.1.12": {
+    "en": "Added Swedish, Norwegian, Danish and Polish. The card message for linked devices that are missing or not allowed now reads correctly in every language.",
+    "nl": "Zweeds, Noors, Deens en Pools toegevoegd. De melding op de kaart voor gekoppelde apparaten die ontbreken of niet zijn toegestaan, is nu in elke taal correct.",
+    "de": "Schwedisch, Norwegisch, Dänisch und Polnisch hinzugefügt. Die Kartenmeldung für fehlende oder nicht freigegebene verknüpfte Geräte ist jetzt in jeder Sprache korrekt.",
+    "fr": "Ajout du suédois, du norvégien, du danois et du polonais. Le message de la carte pour les appareils liés introuvables ou non autorisés est désormais correct dans toutes les langues.",
+    "es": "Se añaden sueco, noruego, danés y polaco. El mensaje de la tarjeta para dispositivos vinculados que faltan o no están permitidos ahora es correcto en todos los idiomas.",
+    "it": "Aggiunti svedese, norvegese, danese e polacco. Il messaggio della scheda per i dispositivi collegati mancanti o non autorizzati ora è corretto in ogni lingua.",
+    "sv": "Lade till svenska, norska, danska och polska. Kortets meddelande om länkade enheter som saknas eller inte är tillåtna är nu korrekt på alla språk.",
+    "no": "La til svensk, norsk, dansk og polsk. Kortets melding om koblede enheter som mangler eller ikke er tillatt, er nå riktig på alle språk.",
+    "da": "Tilføjede svensk, norsk, dansk og polsk. Kortets besked om forbundne enheder, der mangler eller ikke er tilladt, er nu korrekt på alle sprog.",
+    "pl": "Dodano język szwedzki, norweski, duński i polski. Komunikat na karcie o brakujących lub niedozwolonych powiązanych urządzeniach jest teraz poprawny w każdym języku."
   }
 }
